@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aide aux types Pokémon</title>
+<meta name="claude:search" content="Calculateur de faiblesses et résistances des types Pokémon, en français. On coche un ou deux des 18 types (Fée compris) et la page affiche les immunités, les résistances x4 et x2 et les faiblesses x2 et x4. Grandes pastilles colorées avec une icône par type, bandeau qui prend les couleurs des types choisis, pensé pour le téléphone. Aussi appelé table des types ou calculateur de couverture défensive.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Types">
+<meta name="theme-color" content="#d7263d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#111318);--panel:light-dark(#ffffff,#1b1e25);--ink:light-dark(#1c1d22,#f2f2f4);--mute:light-dark(#6c6f78,#9da1ab);--line:light-dark(#e6e3dc,#2a2e37);--c1:#3b3f4a;--c2:#3b3f4a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit}
+.w{max-width:1120px;margin:0 auto;padding:0 16px}
+header{position:relative;color:#fff;background:linear-gradient(120deg,var(--c1) 0 52%,var(--c2) 52% 100%);transition:background .4s;overflow:hidden}
+header::before,header::after{content:"";position:absolute;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='white' fill-rule='evenodd' d='M50 2a48 48 0 1 0 0 96a48 48 0 1 0 0-96zM50 12a38 38 0 0 1 37.7 33H65.3a16 16 0 0 0-30.6 0H12.3A38 38 0 0 1 50 12zM12.3 55h22.4a16 16 0 0 0 30.6 0h22.4A38 38 0 0 1 12.3 55zM50 40a10 10 0 1 1 0 20a10 10 0 1 1 0-20z'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+header::before{width:220px;height:220px;right:-20px;top:-50px;opacity:.22;transform:rotate(-18deg)}
+header::after{width:300px;height:300px;left:-90px;bottom:-140px;opacity:.15;transform:rotate(22deg)}
+@media(max-width:600px){header::before{width:150px;height:150px;right:-40px;top:-30px}}
+header .w{position:relative;padding-top:30px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:18px 32px;align-items:flex-end;justify-content:space-between}
+h1{font:700 clamp(32px,6vw,50px)/1.05 Fredoka,sans-serif;margin:0 0 8px;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+header p{margin:0;max-width:44ch;opacity:.92;font-weight:600}
+#hero{display:flex;gap:10px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:9px 16px 9px 10px;border-radius:999px;background:rgba(255,255,255,.95);color:#1c1d22;font:600 18px Fredoka,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.chip i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff}
+.chip svg{width:18px;height:18px}
+.ghost{padding:9px 16px;border-radius:999px;border:2px dashed rgba(255,255,255,.6);font-weight:700}
+main{display:grid;gap:24px;padding:24px 16px 40px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){main{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}#pick{position:sticky;top:16px}}
+.panel{background:var(--panel);border-radius:22px;padding:18px;box-shadow:0 1px 0 var(--line),0 10px 30px rgba(20,20,30,.06)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+h2{font:600 21px Fredoka,sans-serif;margin:0}
+h2 small{font:600 14px Nunito,sans-serif;color:var(--mute);margin-left:6px}
+#clear{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--bg);color:var(--ink);font-weight:700;cursor:pointer}
+#clear:disabled{opacity:.4;cursor:default}
+#types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(min-width:520px) and (max-width:899px){#types{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.t{--c:#999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:74px;padding:8px 4px;border-radius:16px;border:2px solid transparent;background:color-mix(in srgb,var(--c) 14%,var(--panel));color:var(--ink);font-weight:800;font-size:14px;cursor:pointer;transition:transform .15s,background .15s,opacity .15s}
+.t i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;box-shadow:0 3px 0 color-mix(in srgb,var(--c) 70%,#000)}
+.t svg{width:19px;height:19px}
+.t:hover:not(:disabled){transform:translateY(-2px)}
+.t[aria-pressed=true]{background:var(--c);color:#fff;border-color:color-mix(in srgb,var(--c) 65%,#000);transform:translateY(-2px)}
+.t[aria-pressed=true] i{background:#fff;color:var(--c);box-shadow:none}
+.t:disabled{opacity:.32;cursor:not-allowed}
+.t:focus-visible,#clear:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+#sum div{background:var(--panel);border-radius:18px;padding:12px 14px;box-shadow:0 1px 0 var(--line)}
+#sum b{display:block;font:700 30px/1 Fredoka,sans-serif;color:var(--k)}
+#sum span{font-size:13px;color:var(--mute);font-weight:700}
+.g{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.g:first-child{border-top:0;padding-top:4px}
+.m{display:grid;place-items:center;height:56px;border-radius:16px;background:var(--k);color:#fff;font:700 20px/1 Fredoka,sans-serif}
+.m.soft{background:color-mix(in srgb,var(--k) 18%,var(--panel));color:var(--k)}
+.g h3{margin:0 0 6px;font-size:15px;font-weight:800}
+.b{display:flex;flex-wrap:wrap;gap:6px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 11px 4px 5px;border-radius:999px;background:var(--c);color:#fff;font-weight:800;font-size:14px}
+.badge i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.25)}
+.badge svg{width:13px;height:13px}
+.badge.lt{color:#1c1d22}.badge.lt i{background:rgba(255,255,255,.5)}
+.none{color:var(--mute);font-size:14px;font-weight:600}
+.empty{text-align:center;padding:40px 16px;color:var(--mute);font-weight:600}
+.empty svg{width:64px;height:64px;opacity:.35;display:block;margin:0 auto 10px}
+details{margin-top:6px;border-top:1px solid var(--line);padding-top:6px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--mute);font-weight:700;font-size:14px}
+details .b{padding-bottom:6px}
+footer{color:var(--mute);font-size:13px;padding-bottom:28px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<div><h1>Aide aux types</h1></div>
+<div id="hero"></div>
+</div></header>
+<main class="w">
+<section id="pick" class="panel">
+<div class="head"><h2>Types<small>1 ou 2</small></h2><button id="clear" type="button" disabled>Effacer</button></div>
+<div id="types" role="group" aria-label="Types"></div>
+</section>
+<section id="out" aria-live="polite"></section>
+</main>
+<footer class="w">Table des types actuelle (depuis la 6e génération, Fée incluse). Les talents comme Lévitation ou Absorb Eau ne sont pas pris en compte.</footer>
+<script>
+{
+const P={
+"Normal":'<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="3.2"/>',
+"Feu":'<path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 1.6-4.8 3-6 0 2 1 3 2 3 0-3-.5-6 1-9z"/>',
+"Eau":'<path d="M12 2.5s7 7.6 7 12.5a7 7 0 0 1-14 0C5 10.1 12 2.5 12 2.5z"/>',
+"Plante":'<path d="M20 4C9 4 4 9 4 16c0 1.4.3 2.7.7 4L6 18.8C8 13 11 10 15 8c-3 3-5.5 6.5-7 11 9 1 12-6 12-15z"/>',
+"Électrik":'<path d="M14 2 5 13.5h6L9.5 22 19 10h-6l1-8z"/>',
+"Glace":'<path d="M11 2h2v7.3l5.3-3 1 1.7L14 11v2l5.3 3-1 1.7-5.3-3V22h-2v-7.3l-5.3 3-1-1.7L10 13v-2L4.7 8l1-1.7 5.3 3z"/>',
+"Combat":'<path d="M12 2l2.4 5.6L20 6l-2 5.3 4 2.7-5 1.2.6 5.8-4.6-3.6L8.4 21l.6-5.8L4 14l4-2.7L6 6l5.6 1.6z"/>',
+"Poison":'<circle cx="9" cy="14" r="6"/><circle cx="17" cy="7" r="3.5"/><circle cx="18" cy="16" r="2.2"/>',
+"Sol":'<path d="M2 20 9 7l4 6 3-4 6 11z"/>',
+"Vol":'<path d="M3 15C7 6 14 3 22 3c-1 4-3 6-6 7 2 0 3 .5 4 1-2 3-6 5-11 5l-4 5-2-1z"/>',
+"Psy":'<path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/><circle cx="12" cy="12" r="1.8"/>',
+"Insecte":'<ellipse cx="12" cy="14" rx="5" ry="7"/><circle cx="12" cy="5.5" r="3"/><path d="M3 9h4v2H3zm14 0h4v2h-4zM3 16h4v2H3zm14 0h4v2h-4z"/>',
+"Roche":'<path d="M7 4h8l6 7-3 9H6l-4-8z"/>',
+"Spectre":'<path d="M12 2a8 8 0 0 0-8 8v12l3-2.5 2.5 2.5 2.5-2.5 2.5 2.5 2.5-2.5 3 2.5V10a8 8 0 0 0-8-8zm-3 7a1.6 1.6 0 1 1 0 3.2A1.6 1.6 0 0 1 9 9zm6 0a1.6 1.6 0 1 1 0 3.2A1.6 1.6 0 0 1 15 9z"/>',
+"Dragon":'<path d="M4 3c4 1 6 3 7 6 1-3 3-5 7-6-1 3-1 5 1 7l-2 2 2 2-4 1-1 4-2 3-2-3-1-4-4-1 2-2-2-2c2-2 2-4 1-7z"/>',
+"Ténèbres":'<path d="M15 2a10 10 0 1 0 7 15A8 8 0 0 1 15 2z"/>',
+"Acier":'<path d="M7 3h10l5 9-5 9H7l-5-9zm5 5.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z" fill-rule="evenodd"/>',
+"Fée":'<path d="M12 1c1 6 3 9 10 11-7 2-9 5-10 11-1-6-3-9-10-11 7-2 9-5 10-11z"/>'};
+const ico=n=>`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${P[n]}</svg>`;
+const T=[["Normal","#9fa19f",1],["Feu","#e62829"],["Eau","#2980ef"],["Plante","#3fa129"],["Électrik","#f2b600",1],["Glace","#3dc7e8",1],["Combat","#ff8000"],["Poison","#9141cb"],["Sol","#915121"],["Vol","#6fa8e6"],["Psy","#ef4179"],["Insecte","#91a119"],["Roche","#aaa36f",1],["Spectre","#704170"],["Dragon","#5060e1"],["Ténèbres","#624d4e"],["Acier","#60a1b8"],["Fée","#e566e5"]];
+const N=T.map(t=>t[0]);
+const D={
+"Normal":[["Combat"],[],["Spectre"]],
+"Feu":[["Eau","Sol","Roche"],["Feu","Plante","Glace","Insecte","Acier","Fée"],[]],
+"Eau":[["Plante","Électrik"],["Feu","Eau","Glace","Acier"],[]],
+"Plante":[["Feu","Glace","Poison","Vol","Insecte"],["Eau","Électrik","Plante","Sol"],[]],
+"Électrik":[["Sol"],["Électrik","Vol","Acier"],[]],
+"Glace":[["Feu","Combat","Roche","Acier"],["Glace"],[]],
+"Combat":[["Vol","Psy","Fée"],["Insecte","Roche","Ténèbres"],[]],
+"Poison":[["Sol","Psy"],["Plante","Combat","Poison","Insecte","Fée"],[]],
+"Sol":[["Eau","Plante","Glace"],["Poison","Roche"],["Électrik"]],
+"Vol":[["Électrik","Glace","Roche"],["Plante","Combat","Insecte"],["Sol"]],
+"Psy":[["Insecte","Spectre","Ténèbres"],["Combat","Psy"],[]],
+"Insecte":[["Feu","Vol","Roche"],["Plante","Combat","Sol"],[]],
+"Roche":[["Eau","Plante","Combat","Sol","Acier"],["Normal","Feu","Poison","Vol"],[]],
+"Spectre":[["Spectre","Ténèbres"],["Poison","Insecte"],["Normal","Combat"]],
+"Dragon":[["Glace","Dragon","Fée"],["Feu","Eau","Plante","Électrik"],[]],
+"Ténèbres":[["Combat","Insecte","Fée"],["Spectre","Ténèbres"],["Psy"]],
+"Acier":[["Feu","Combat","Sol"],["Normal","Plante","Glace","Vol","Psy","Insecte","Roche","Dragon","Acier","Fée"],["Poison"]],
+"Fée":[["Poison","Acier"],["Combat","Insecte","Ténèbres"],["Dragon"]]};
+const mult=(a,d)=>{const [w,r,i]=D[d];return i.includes(a)?0:w.includes(a)?2:r.includes(a)?.5:1};
+const G=[[4,"Faible x4","×4","#d7263d",0],[2,"Faible x2","×2","#f07a2b",0],[.5,"Résistant x2","×½","#2a9d63",1],[.25,"Résistant x4","×¼","#1d7a4b",1],[0,"Immunisé","×0","#5b6170",1]];
+const info=n=>T[N.indexOf(n)];
+const badge=n=>{const [x,c,l]=info(n);return `<span class="badge${l?' lt':''}" style="--c:${c}"><i>${ico(n)}</i>${x}</span>`};
+const chip=n=>`<span class="chip" style="--c:${info(n)[1]}"><i>${ico(n)}</i>${n}</span>`;
+const $=id=>document.getElementById(id);
+const box=$('types'),out=$('out'),clr=$('clear'),hero=$('hero'),root=document.documentElement;
+let sel=[];
+try{const s=JSON.parse(localStorage.getItem('pk-types')||'[]');if(Array.isArray(s))sel=s.filter(x=>N.includes(x)).slice(0,2)}catch(e){}
+box.innerHTML=T.map(([n,c],i)=>`<button type="button" class="t" id="t${i}" style="--c:${c}" data-n="${n}" aria-pressed="false"><i>${ico(n)}</i>${n}</button>`).join('');
+function render(){
+  for(const b of box.children){const on=sel.includes(b.dataset.n);b.setAttribute('aria-pressed',on);b.disabled=!on&&sel.length>=2}
+  clr.disabled=!sel.length;
+  try{localStorage.setItem('pk-types',JSON.stringify(sel))}catch(e){}
+  const c1=sel[0]?info(sel[0])[1]:'#3b3f4a',c2=sel[1]?info(sel[1])[1]:c1;
+  root.style.setProperty('--c1',c1);root.style.setProperty('--c2',c2);
+  hero.innerHTML=sel.length?sel.map(chip).join(''):'<span class="ghost">Aucun type choisi</span>';
+  if(!sel.length){out.innerHTML=`<div class="panel empty">${ico('Normal')}Touchez un type pour voir ses faiblesses et résistances.</div>`;return}
+  const m={};for(const a of N)m[a]=sel.reduce((p,d)=>p*mult(a,d),1);
+  const cnt=f=>N.filter(a=>f(m[a])).length,neutral=N.filter(a=>m[a]===1);
+  out.innerHTML=`<div id="sum">
+<div style="--k:#d7263d"><b>${cnt(v=>v>1)}</b><span>faiblesses</span></div>
+<div style="--k:#2a9d63"><b>${cnt(v=>v>0&&v<1)}</b><span>résistances</span></div>
+<div style="--k:#5b6170"><b>${cnt(v=>v===0)}</b><span>immunités</span></div></div>
+<div class="panel">`+G.map(([v,t,x,k,soft])=>{const l=N.filter(a=>m[a]===v);if(!l.length&&v!==2&&v!==.5)return'';
+    return `<div class="g" style="--k:${k}"><div class="m">${x}</div><div><h3>${t}</h3><div class="b">${l.length?l.map(badge).join(''):'<span class="none">Aucun</span>'}</div></div></div>`}).join('')+
+  `<details><summary>Dégâts normaux (×1) : ${neutral.length} types</summary><div class="b">${neutral.map(badge).join('')}</div></details></div>`;
+}
+box.addEventListener('click',e=>{const b=e.target.closest('.t');if(!b||b.disabled)return;const n=b.dataset.n;sel=sel.includes(n)?sel.filter(x=>x!==n):[...sel,n];render()});
+clr.addEventListener('click',()=>{sel=[];render()});
+render();
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
