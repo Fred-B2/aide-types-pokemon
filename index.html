@@ -167,6 +167,10 @@ details .b{padding-bottom:6px}
 .empty6{color:var(--mute);font-size:14px;font-weight:600;padding:10px 4px}
 .abd2{margin:8px;padding:10px 12px;border-radius:12px;background:var(--panel);font-size:14px}
 .abd2 b{display:block}
+.apb{margin-top:8px;min-height:36px;padding:0 14px;border-radius:999px;border:0;background:#2a9d63;color:#fff;font:700 13px Nunito,sans-serif;cursor:pointer}
+.apb[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.apb:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.mx thead th{position:relative}.mx thead .shd{position:absolute;right:calc(50% - 22px);bottom:-2px;width:16px;height:16px;border-radius:50%;background:#2a9d63;color:#fff;display:grid;place-items:center}.mx thead .shd svg{width:10px;height:10px}
 .ana h3{margin:0 0 10px;font:600 19px Fredoka,sans-serif}
 .mx{width:100%;border-collapse:separate;border-spacing:3px;font-size:13px;table-layout:fixed}
 .mx th{font-weight:700;color:var(--mute);padding:0}
@@ -418,7 +422,12 @@ function renderBalls(){if(ballsDone)return;ballsDone=true;const esc=x=>String(x)
   $('balls').innerHTML=BALLS.map(([g,l])=>`<section class="panel bgrp"><h2>${g}</h2><ul class="bl">${l.map(([n,img,rt,fx,fl])=>`<li><img src="${img}" alt="" width="60" height="60"><div><h3>${esc(n)}</h3><span class="rt">${esc(rt)}</span>${fx?`<p>${esc(fx)}</p>`:''}${fl?`<p class="fl">${esc(fl)}</p>`:''}</div></li>`).join('')}</ul></section>`).join('')+'<p class="abn">Taux de capture des jeux les plus récents. Le multiplicateur s’applique au taux de capture du Pokémon.</p>'}
 let TEAMS=[[],[]],bsa=null;
 try{const v=JSON.parse(localStorage.getItem('pk-teams')||'null');if(Array.isArray(v)&&v.length===2)TEAMS=v.map(t=>Array.isArray(t)?t.filter(i=>Number.isInteger(i)&&DX[i]).slice(0,6):[])}catch(e){}
-const saveT=()=>{try{localStorage.setItem('pk-teams',JSON.stringify(TEAMS))}catch(e){}};
+let TA=[[],[]];try{const v=JSON.parse(localStorage.getItem('pk-tabs')||'null');if(Array.isArray(v)&&v.length===2)TA=v.map(a=>Array.isArray(a)?a:[])}catch(e){}
+TA=TEAMS.map((T,t)=>T.map((_,s)=>TA[t][s]===undefined?null:TA[t][s]));
+const saveT=()=>{try{localStorage.setItem('pk-teams',JSON.stringify(TEAMS));localStorage.setItem('pk-tabs',JSON.stringify(TA))}catch(e){}};
+const TX=e=>e&&(e.i||e.h||e.f||e.w);
+function effA(t,s){const ab=DX[TEAMS[t][s]][4],v=TA[t][s];if(v==='')return null;if(v&&ab.some(x=>x[2]===v)&&TX(E[v]))return v;const d=ab.filter(x=>TX(E[x[2]]));return ab.length===1&&d.length===1?d[0][2]:null}
+function mfx(ty,e){const m={};for(const a of N)m[a]=multi(ty,a);if(e){if(e.w)for(const a of N)if(m[a]<=1)m[a]=0;for(const a of e.i||[])m[a]=0;for(const a of e.h||[])m[a]*=.5;for(const a of e.f||[])m[a]*=2}return m}
 const mpic=i=>{const k=SP.pokedex[i];return `<span class="pic" style="background-position:-${(k%35)*40}px -${Math.floor(k/35)*40}px" aria-hidden="true"></span>`};
 const mpic32=i=>{const k=SP.pokedex[i];return `<span class="pic" style="background-position:-${(k%35)*32}px -${Math.floor(k/35)*32}px" title="${DX[i][0]}"></span>`};
 const multi=(t,a)=>t.reduce((p,d)=>p*mult(a,d),1);
@@ -434,12 +443,13 @@ function renderBat(){
     el.querySelector('.slots').innerHTML=T.length?T.map((i,s)=>{const [n,e,d,ty,ab]=DX[i];
       const sel=bsa&&bsa[0]===t&&bsa[1]===s?bsa[2]:null,a=sel&&ab.find(x=>x[2]===sel);
       return `<li><div class="sl" role="button" tabindex="0" data-o="${s}" aria-label="Voir la fiche de ${n}">${mpic(i)}<span class="nm">${n}<small>${e}</small></span>${dots(ty)}<button type="button" class="x" data-s="${s}" aria-label="Retirer ${n}">×</button></div>${(()=>{const cy=megaCycle(i);if(!cy)return'';const nx=cy[(cy.indexOf(i)+1)%cy.length],isM=n.startsWith('Méga-');
-        return `<div class="mgr"><button type="button" class="mg${isM?' on':''}" data-s="${s}" data-n="${nx}">${nx===cy[0]?'↺ Revenir à la forme normale':'✦ Passer en '+DX[nx][0]}</button></div>`})()}<div class="abs">${ab.map(([an,h,id])=>`<button type="button" class="ab${E[id]?' def':''}" data-s="${s}" data-a="${id}" aria-expanded="${sel===id}">${E[id]?SH:''}${an}${h?' <small>caché</small>':''}</button>`).join('')}</div>${a?`<div class="abd2"><b>${a[0]}</b>${AD[a[2]]||''}${E[a[2]]?`<br><span style="color:#2a9d63;font-weight:700">${E[a[2]].d}</span>`:''}</div>`:''}</li>`}).join(''):'<li class="empty6">Aucun Pokémon pour l’instant. Utilisez la recherche ci-dessus.</li>'}
+        return `<div class="mgr"><button type="button" class="mg${isM?' on':''}" data-s="${s}" data-n="${nx}">${nx===cy[0]?'↺ Revenir à la forme normale':'✦ Passer en '+DX[nx][0]}</button></div>`})()}<div class="abs">${ab.map(([an,h,id])=>`<button type="button" class="ab${E[id]?' def':''}" data-s="${s}" data-a="${id}" aria-expanded="${sel===id}" aria-pressed="${effA(t,s)===id}">${E[id]?SH:''}${an}${h?' <small>caché</small>':''}</button>`).join('')}</div>${a?`<div class="abd2"><b>${a[0]}</b>${AD[a[2]]||''}${E[a[2]]?`<br><span style="color:#2a9d63;font-weight:700">${E[a[2]].d}</span>`:''}${TX(E[a[2]])?`<br><button type="button" class="apb" data-s="${s}" data-a="${a[2]}" aria-pressed="${effA(t,s)===a[2]}">${effA(t,s)===a[2]?'Retirer du tableau':'Appliquer au tableau'}</button>`:''}</div>`:''}</li>`}).join(''):'<li class="empty6">Aucun Pokémon pour l’instant. Utilisez la recherche ci-dessus.</li>'}
   for(const el of document.querySelectorAll('.ana')){const t=+el.dataset.t,T=TEAMS[t];
     if(!T.length){el.innerHTML=`<h3>${t?'Équipe adverse':'Mon équipe'} : faiblesses</h3><p class="abn">Ajoutez des Pokémon pour voir le tableau.</p>`;continue}
-    const rows=N.map(a=>{const vs=T.map(i=>multi(DX[i][3],a)),w=vs.filter(v=>v>1).length,r=vs.filter(v=>v<1).length;
+    const EF=T.map((i,s)=>effA(t,s)),MM=T.map((i,s)=>mfx(DX[i][3],EF[s]&&E[EF[s]]));
+    const rows=N.map(a=>{const vs=T.map((i,s)=>MM[s][a]),w=vs.filter(v=>v>1).length,r=vs.filter(v=>v<1).length;
       return `<tr class="${w>=3&&w>r?'alert':''}"><th class="tp"><span class="tb" title="${a}"><i style="--c:${info(a)[1]}">${ico(a)}</i><em>${a}</em></span></th>${vs.map(v=>`<td class="${cls(v)}">${lab(v)}</td>`).join('')}<td class="sum">${w?`<b>${w} f.</b> `:''}${r?`<i>${r} r.</i>`:''}</td></tr>`}).join('');
-    el.innerHTML=`<h3>${t?'Équipe adverse':'Mon équipe'} : faiblesses</h3><div class="scroll"><table class="mx"><thead><tr><th class="tp">Attaque</th>${T.map(i=>`<th>${mpic32(i)}</th>`).join('')}<th></th></tr></thead><tbody>${rows}</tbody></table></div><div class="legend"><span><i style="background:#d7263d"></i>×4</span><span><i style="background:#f07a2b"></i>×2</span><span><i style="background:#2a9d63"></i>½</span><span><i style="background:#1d7a4b"></i>¼</span><span><i style="background:#5b6170"></i>Immunisé</span><span>f. = faibles, r. = résistants</span></div><p class="abn">Les lignes surlignées en rouge sont des types qui menacent une bonne partie de l’équipe. Les talents (Lévitation, etc.) ne sont pas comptés dans ce tableau.</p>`}
+    el.innerHTML=`<h3>${t?'Équipe adverse':'Mon équipe'} : faiblesses</h3><div class="scroll"><table class="mx"><thead><tr><th class="tp">Attaque</th>${T.map((i,s)=>`<th>${mpic32(i)}${EF[s]?`<span class="shd" title="${DX[i][4].find(x=>x[2]===EF[s])[0]}">${SH}</span>`:''}</th>`).join('')}<th></th></tr></thead><tbody>${rows}</tbody></table></div><div class="legend"><span><i style="background:#d7263d"></i>×4</span><span><i style="background:#f07a2b"></i>×2</span><span><i style="background:#2a9d63"></i>½</span><span><i style="background:#1d7a4b"></i>¼</span><span><i style="background:#5b6170"></i>Immunisé</span><span>f. = faibles, r. = résistants</span></div><p class="abn">Les lignes surlignées en rouge sont des types qui menacent une bonne partie de l’équipe. Les talents défensifs (pastille verte) sont comptés. S’il y a le choix, touchez le talent puis « Appliquer au tableau ».</p>`}
 }
 for(const el of document.querySelectorAll('.team')){const t=+el.dataset.t,inp=el.querySelector('input'),sug=el.querySelector('.sug');
   const show=()=>{const v=fold(inp.value.trim());if(!v){sug.hidden=true;return}
@@ -447,13 +457,14 @@ for(const el of document.querySelectorAll('.team')){const t=+el.dataset.t,inp=el
     sug.innerHTML=r.length?r.map(i=>`<li><button type="button" data-i="${i}">${mpic(i)}<span class="nm">${DX[i][0]}<small>${DX[i][1]}</small></span>${dots(DX[i][3])}</button></li>`).join(''):'<li class="empty6">Aucun Pokémon trouvé</li>';sug.hidden=false};
   inp.addEventListener('input',show);inp.addEventListener('focus',show);
   inp.addEventListener('keydown',e=>{if(e.key==='Enter'){const b=sug.querySelector('button');if(b){e.preventDefault();b.click()}}if(e.key==='Escape'){sug.hidden=true}});
-  sug.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||TEAMS[t].length>=6)return;TEAMS[t].push(+b.dataset.i);saveT();inp.value='';sug.hidden=true;renderBat();const n=el.querySelector('input');if(!n.disabled)n.focus()});
+  sug.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||TEAMS[t].length>=6)return;TEAMS[t].push(+b.dataset.i);TA[t].push(null);saveT();inp.value='';sug.hidden=true;renderBat();const n=el.querySelector('input');if(!n.disabled)n.focus()});
   el.querySelector('.slots').addEventListener('keydown',e=>{const o=e.target.closest('.sl');if(o&&e.target===o&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openFiche(TEAMS[t][+o.dataset.o])}});
-  el.querySelector('.slots').addEventListener('click',e=>{const x=e.target.closest('.x');if(x){TEAMS[t].splice(+x.dataset.s,1);bsa=null;saveT();renderBat();return}
-    const g=e.target.closest('.mg');if(g){const s=+g.dataset.s;TEAMS[t][s]=+g.dataset.n;bsa=null;saveT();renderBat();const f=el.querySelector(`.mg[data-s="${s}"]`);if(f)f.focus();return}
+  el.querySelector('.slots').addEventListener('click',e=>{const x=e.target.closest('.x');if(x){TEAMS[t].splice(+x.dataset.s,1);TA[t].splice(+x.dataset.s,1);bsa=null;saveT();renderBat();return}
+    const g=e.target.closest('.mg');if(g){const s=+g.dataset.s;TEAMS[t][s]=+g.dataset.n;TA[t][s]=null;bsa=null;saveT();renderBat();const f=el.querySelector(`.mg[data-s="${s}"]`);if(f)f.focus();return}
+    const p=e.target.closest('.apb');if(p){const s=+p.dataset.s;TA[t][s]=effA(t,s)===p.dataset.a?'':p.dataset.a;saveT();renderBat();const f=el.querySelector(`.apb[data-s="${s}"]`);if(f)f.focus();return}
     const o=e.target.closest('.sl');if(o&&!e.target.closest('button')){openFiche(TEAMS[t][+o.dataset.o]);return}
     const a=e.target.closest('.ab');if(a){const s=+a.dataset.s;bsa=bsa&&bsa[0]===t&&bsa[1]===s&&bsa[2]===a.dataset.a?null:[t,s,a.dataset.a];renderBat();const f=el.querySelector(`.ab[data-s="${s}"][data-a="${a.dataset.a}"]`);if(f)f.focus()}});
-  el.querySelector('.tclr').addEventListener('click',()=>{TEAMS[t]=[];bsa=null;saveT();renderBat()})}
+  el.querySelector('.tclr').addEventListener('click',()=>{TEAMS[t]=[];TA[t]=[];bsa=null;saveT();renderBat()})}
 let fromBat=false;
 function openFiche(i){setMode('pokedex');cur=i;fx=null;sa=null;view='types';fromBat=true;renderC();
   const b=list.querySelector(`button[data-i="${i}"]`);if(b)b.scrollIntoView({block:'nearest'});
