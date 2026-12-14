@@ -1,4 +1,4 @@
-const V='types-v12',CORE=['./','index.html','manifest.json','icon-180.png','icon-192.png','icon-512.png','descriptions.json','img/mini.webp','img/grand-0.webp','img/grand-1.webp','img/grand-2.webp','img/grand-3.webp','img/grand-4.webp','img/grand-5.webp','img/grand-6.webp','img/grand-7.webp','img/grand-8.webp','img/grand-9.webp','img/grand-10.webp','img/grand-11.webp','img/grand-12.webp'];
+const V='types-v13',CORE=['./','index.html','manifest.json','icon-180.png','icon-192.png','icon-512.png','descriptions.json','img/mini.webp','img/grand-0.webp','img/grand-1.webp','img/grand-2.webp','img/grand-3.webp','img/grand-4.webp','img/grand-5.webp','img/grand-6.webp','img/grand-7.webp','img/grand-8.webp','img/grand-9.webp','img/grand-10.webp','img/grand-11.webp','img/grand-12.webp'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;
