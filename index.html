@@ -194,6 +194,11 @@ details .b{padding-bottom:6px}
 .bl .rt{display:inline-block;margin:4px 0;padding:2px 10px;border-radius:999px;background:#2a9d63;color:#fff;font-weight:800;font-size:13px}
 .bl p{margin:2px 0 0;font-size:14px}
 .bl .fl{color:var(--mute);font-style:italic}
+.slots .sl{cursor:pointer}
+.slots .sl:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.slots .sl:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+#back{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin:0 0 12px;padding:0 16px;border-radius:999px;border:0;background:var(--ink);color:var(--panel);font:700 14px Nunito,sans-serif;cursor:pointer}
+#back:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 footer{color:var(--mute);font-size:13px;padding-bottom:28px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -361,10 +366,11 @@ function renderC(){
   CUR[mode]=cur;try{cur===null?localStorage.removeItem(DS[mode][1]):localStorage.setItem(DS[mode][1],cur)}catch(e){}
   if(cur===null){cout.innerHTML=`<div class="panel empty">${ico('Normal')}Choisissez un Pokémon dans la liste.</div>`;setHead([]);return}
   const t=C[cur][3],ab=C[cur][4],on=fx&&E[fx];setHead(t);
+  const bk=fromBat&&mode==='pokedex'?'<button type="button" id="back">← Retour aux combats</button>':'';
   const dexm=mode==='pokedex',vt=dexm?`<div id="vt" role="tablist"><button type="button" role="tab" data-v="types" aria-selected="${view!=='desc'}">Faiblesses et talents</button><button type="button" role="tab" data-v="desc" aria-selected="${view==='desc'}">Descriptions</button></div>`:'';
   if(dexm&&view==='desc'){const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
     const l=DESC&&DESC[C[cur][2]];
-    cout.innerHTML=`${phead()}${vt}<div class="panel" id="dlist">${DESC?(l&&l.length?`<ul class="ds">${l.map(([v,x])=>`<li><b>${esc(v)}</b><p>${esc(x)}</p></li>`).join('')}</ul>`:'<p class="abn">Aucune description disponible.</p>'):'<p class="abn">Chargement des descriptions…</p>'}</div>`;
+    cout.innerHTML=`${bk}${phead()}${vt}<div class="panel" id="dlist">${DESC?(l&&l.length?`<ul class="ds">${l.map(([v,x])=>`<li><b>${esc(v)}</b><p>${esc(x)}</p></li>`).join('')}</ul>`:'<p class="abn">Aucune description disponible.</p>'):'<p class="abn">Chargement des descriptions…</p>'}</div>`;
     if(!DESC)loadDesc();return}
   const tx=e=>e&&(e.i||e.h||e.f||e.w);
   const abs=ab.map(([n,h,id])=>`<button type="button" class="ab${E[id]?' def':''}" data-a="${id}" aria-expanded="${sa===id}" aria-pressed="${fx===id}">${E[id]?SH:''}${n}${h?' <small>caché</small>':''}</button>`).join('');
@@ -373,9 +379,9 @@ function renderC(){
     box=`<div id="abd"><h4>${n}${h?' (talent caché)':''}</h4><p>${AD[id]||''}</p>${e?`<p class="fx">${e.d}${tx(e)?'':' Ce talent ne change pas le tableau des types.'}</p>`:''}${tx(e)?`<button type="button" id="app" data-a="${id}" aria-pressed="${fx===id}">${fx===id?'Retirer du tableau':'Appliquer au tableau'}</button>`:''}</div>`}
   else box=`<p class="abn">Touchez un talent pour voir ce qu'il fait.${ab.some(a=>E[a[2]])?' En vert : les talents qui protègent contre certaines attaques.':''}</p>`;
   if(on&&!s1)box+=`<p class="abn"><b>${ab.find(a=>a[2]===fx)[0]}</b> est appliqué au tableau.</p>`;
-  cout.innerHTML=results(t,`${phead()}${vt}<div id="abil" class="panel"><h3>Talents${ab.length===1&&C[cur][0].startsWith('Méga-')?' (Méga-Évolution : talent unique)':''}</h3><div class="abs">${abs}</div>${box}</div>`,on?E[fx]:null);
+  cout.innerHTML=results(t,`${bk}${phead()}${vt}<div id="abil" class="panel"><h3>Talents${ab.length===1&&C[cur][0].startsWith('Méga-')?' (Méga-Évolution : talent unique)':''}</h3><div class="abs">${abs}</div>${box}</div>`,on?E[fx]:null);
 }
-list.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;fx=null;sa=null;renderC();if(innerWidth<900)cout.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
+list.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;fx=null;sa=null;fromBat=false;renderC();if(innerWidth<900)cout.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
 q.addEventListener('input',filter);
 const lb=$('lb');
 function openLB(){const k=SP[mode][cur],b=$('lbi'),z=Math.round(b.clientWidth||400);
@@ -387,11 +393,12 @@ function openLB(){const k=SP[mode][cur],b=$('lbi'),z=Math.round(b.clientWidth||4
 function closeLB(){if(lb.hidden)return;lb.hidden=true;const a=$('artb');if(a)a.focus()}
 lb.addEventListener('click',e=>{if(e.target.closest('#lbx')||!e.target.closest('.big'))closeLB()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeLB();if(e.key==='Tab'&&!lb.hidden){e.preventDefault();$('lbx').focus()}});
-cout.addEventListener('click',e=>{if(e.target.closest('#artb')){openLB();return}
+cout.addEventListener('click',e=>{if(e.target.closest('#back')){fromBat=false;setMode('combats');scrollTo(0,0);return}
+  if(e.target.closest('#artb')){openLB();return}
   const v=e.target.closest('#vt button');if(v){view=v.dataset.v;renderC();const f=document.querySelector(`#vt button[data-v="${view}"]`);if(f)f.focus();return}
   const a=e.target.closest('#app');if(a){fx=fx===a.dataset.a?null:a.dataset.a;renderC();return}
   const b=e.target.closest('.ab');if(!b)return;sa=sa===b.dataset.a?null:b.dataset.a;renderC();const f=document.querySelector(`.ab[data-a="${b.dataset.a}"]`);if(f)f.focus()});
-function setMode(m){if(!DS[m]&&m!=='combats'&&m!=='pokeballs')m='types';mode=m;const c=!!DS[m];
+function setMode(m){if(m!=='pokedex')fromBat=false;if(!DS[m]&&m!=='combats'&&m!=='pokeballs')m='types';mode=m;const c=!!DS[m];
   for(const [id,v] of [['tab-types','types'],['tab-champ','champions'],['tab-bat','combats'],['tab-dex','pokedex'],['tab-ball','pokeballs']])$(id).setAttribute('aria-selected',m===v);
   $('pick').hidden=m!=='types';out.hidden=m!=='types';$('cpick').hidden=!c;cout.hidden=!c;$('bat').hidden=m!=='combats';$('balls').hidden=m!=='pokeballs';
   if(m==='combats'){renderBat();setHead([])}else if(m==='pokeballs'){renderBalls();setHead([])}else if(c){if(lm!==m){C=DS[m][0];cur=CUR[m];fx=null;sa=null;lm=m;buildList()}renderC()}else render();
@@ -419,7 +426,7 @@ function renderBat(){
     el.querySelector('input').placeholder=T.length>=6?'Équipe complète':'Ajouter un Pokémon…';
     el.querySelector('.slots').innerHTML=T.length?T.map((i,s)=>{const [n,e,d,ty,ab]=DX[i];
       const sel=bsa&&bsa[0]===t&&bsa[1]===s?bsa[2]:null,a=sel&&ab.find(x=>x[2]===sel);
-      return `<li><div class="sl">${mpic(i)}<span class="nm">${n}<small>${e}</small></span>${dots(ty)}<button type="button" class="x" data-s="${s}" aria-label="Retirer ${n}">×</button></div><div class="abs">${ab.map(([an,h,id])=>`<button type="button" class="ab${E[id]?' def':''}" data-s="${s}" data-a="${id}" aria-expanded="${sel===id}">${E[id]?SH:''}${an}${h?' <small>caché</small>':''}</button>`).join('')}</div>${a?`<div class="abd2"><b>${a[0]}</b>${AD[a[2]]||''}${E[a[2]]?`<br><span style="color:#2a9d63;font-weight:700">${E[a[2]].d}</span>`:''}</div>`:''}</li>`}).join(''):'<li class="empty6">Aucun Pokémon pour l’instant. Utilisez la recherche ci-dessus.</li>'}
+      return `<li><div class="sl" role="button" tabindex="0" data-o="${s}" aria-label="Voir la fiche de ${n}">${mpic(i)}<span class="nm">${n}<small>${e}</small></span>${dots(ty)}<button type="button" class="x" data-s="${s}" aria-label="Retirer ${n}">×</button></div><div class="abs">${ab.map(([an,h,id])=>`<button type="button" class="ab${E[id]?' def':''}" data-s="${s}" data-a="${id}" aria-expanded="${sel===id}">${E[id]?SH:''}${an}${h?' <small>caché</small>':''}</button>`).join('')}</div>${a?`<div class="abd2"><b>${a[0]}</b>${AD[a[2]]||''}${E[a[2]]?`<br><span style="color:#2a9d63;font-weight:700">${E[a[2]].d}</span>`:''}</div>`:''}</li>`}).join(''):'<li class="empty6">Aucun Pokémon pour l’instant. Utilisez la recherche ci-dessus.</li>'}
   for(const el of document.querySelectorAll('.ana')){const t=+el.dataset.t,T=TEAMS[t];
     if(!T.length){el.innerHTML=`<h3>${t?'Équipe adverse':'Mon équipe'} : faiblesses</h3><p class="abn">Ajoutez des Pokémon pour voir le tableau.</p>`;continue}
     const rows=N.map(a=>{const vs=T.map(i=>multi(DX[i][3],a)),w=vs.filter(v=>v>1).length,r=vs.filter(v=>v<1).length;
@@ -433,9 +440,15 @@ for(const el of document.querySelectorAll('.team')){const t=+el.dataset.t,inp=el
   inp.addEventListener('input',show);inp.addEventListener('focus',show);
   inp.addEventListener('keydown',e=>{if(e.key==='Enter'){const b=sug.querySelector('button');if(b){e.preventDefault();b.click()}}if(e.key==='Escape'){sug.hidden=true}});
   sug.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||TEAMS[t].length>=6)return;TEAMS[t].push(+b.dataset.i);saveT();inp.value='';sug.hidden=true;renderBat();const n=el.querySelector('input');if(!n.disabled)n.focus()});
+  el.querySelector('.slots').addEventListener('keydown',e=>{const o=e.target.closest('.sl');if(o&&e.target===o&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openFiche(TEAMS[t][+o.dataset.o])}});
   el.querySelector('.slots').addEventListener('click',e=>{const x=e.target.closest('.x');if(x){TEAMS[t].splice(+x.dataset.s,1);bsa=null;saveT();renderBat();return}
+    const o=e.target.closest('.sl');if(o&&!e.target.closest('button')){openFiche(TEAMS[t][+o.dataset.o]);return}
     const a=e.target.closest('.ab');if(a){const s=+a.dataset.s;bsa=bsa&&bsa[0]===t&&bsa[1]===s&&bsa[2]===a.dataset.a?null:[t,s,a.dataset.a];renderBat();const f=el.querySelector(`.ab[data-s="${s}"][data-a="${a.dataset.a}"]`);if(f)f.focus()}});
   el.querySelector('.tclr').addEventListener('click',()=>{TEAMS[t]=[];bsa=null;saveT();renderBat()})}
+let fromBat=false;
+function openFiche(i){setMode('pokedex');cur=i;fx=null;sa=null;view='types';fromBat=true;renderC();
+  const b=list.querySelector(`button[data-i="${i}"]`);if(b)b.scrollIntoView({block:'nearest'});
+  cout.scrollIntoView({block:'start'});const k=$('back');if(k)k.focus()}
 document.addEventListener('click',e=>{if(!e.target.closest('.srch'))for(const u of document.querySelectorAll('.sug'))u.hidden=true});
 addEventListener('hashchange',()=>setMode(location.hash.slice(1)));
 box.addEventListener('click',e=>{const b=e.target.closest('.t');if(!b||b.disabled)return;const n=b.dataset.n;sel=sel.includes(n)?sel.filter(x=>x!==n):[...sel,n];render()});
