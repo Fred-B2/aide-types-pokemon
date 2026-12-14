@@ -199,6 +199,10 @@ details .b{padding-bottom:6px}
 .slots .sl:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
 #back{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin:0 0 12px;padding:0 16px;border-radius:999px;border:0;background:var(--ink);color:var(--panel);font:700 14px Nunito,sans-serif;cursor:pointer}
 #back:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.mg{flex:none;min-height:36px;padding:0 12px;border-radius:999px;border:2px solid #8b5cf6;background:color-mix(in srgb,#8b5cf6 12%,var(--panel));color:var(--ink);font:800 13px Nunito,sans-serif;cursor:pointer;white-space:nowrap}
+.mg.on{background:#8b5cf6;color:#fff}
+.mg:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.slots .mgr{padding:0 8px 8px 56px}
 footer{color:var(--mute);font-size:13px;padding-bottom:28px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -420,13 +424,17 @@ const mpic32=i=>{const k=SP.pokedex[i];return `<span class="pic" style="backgrou
 const multi=(t,a)=>t.reduce((p,d)=>p*mult(a,d),1);
 const cls=v=>v===4?'v4':v===2?'v2':v===.5?'v05':v===.25?'v025':v===0?'v0':'';
 const lab=v=>v===4?'×4':v===2?'×2':v===.5?'½':v===.25?'¼':v===0?'0':'';
+const FAM={};DX.forEach((x,i)=>{(FAM[x[2]]=FAM[x[2]]||[]).push(i)});
+function megaCycle(i){const f=FAM[DX[i][2]],base=f[0],m=f.filter(j=>DX[j][0].startsWith('Méga-'));
+  if(!m.length||(i!==base&&!m.includes(i)))return null;return [base,...m]}
 function renderBat(){
   for(const el of document.querySelectorAll('.team')){const t=+el.dataset.t,T=TEAMS[t];
     el.querySelector('.tc').textContent=T.length+' / 6';el.querySelector('input').disabled=T.length>=6;
     el.querySelector('input').placeholder=T.length>=6?'Équipe complète':'Ajouter un Pokémon…';
     el.querySelector('.slots').innerHTML=T.length?T.map((i,s)=>{const [n,e,d,ty,ab]=DX[i];
       const sel=bsa&&bsa[0]===t&&bsa[1]===s?bsa[2]:null,a=sel&&ab.find(x=>x[2]===sel);
-      return `<li><div class="sl" role="button" tabindex="0" data-o="${s}" aria-label="Voir la fiche de ${n}">${mpic(i)}<span class="nm">${n}<small>${e}</small></span>${dots(ty)}<button type="button" class="x" data-s="${s}" aria-label="Retirer ${n}">×</button></div><div class="abs">${ab.map(([an,h,id])=>`<button type="button" class="ab${E[id]?' def':''}" data-s="${s}" data-a="${id}" aria-expanded="${sel===id}">${E[id]?SH:''}${an}${h?' <small>caché</small>':''}</button>`).join('')}</div>${a?`<div class="abd2"><b>${a[0]}</b>${AD[a[2]]||''}${E[a[2]]?`<br><span style="color:#2a9d63;font-weight:700">${E[a[2]].d}</span>`:''}</div>`:''}</li>`}).join(''):'<li class="empty6">Aucun Pokémon pour l’instant. Utilisez la recherche ci-dessus.</li>'}
+      return `<li><div class="sl" role="button" tabindex="0" data-o="${s}" aria-label="Voir la fiche de ${n}">${mpic(i)}<span class="nm">${n}<small>${e}</small></span>${dots(ty)}<button type="button" class="x" data-s="${s}" aria-label="Retirer ${n}">×</button></div>${(()=>{const cy=megaCycle(i);if(!cy)return'';const nx=cy[(cy.indexOf(i)+1)%cy.length],isM=n.startsWith('Méga-');
+        return `<div class="mgr"><button type="button" class="mg${isM?' on':''}" data-s="${s}" data-n="${nx}">${nx===cy[0]?'↺ Revenir à la forme normale':'✦ Passer en '+DX[nx][0]}</button></div>`})()}<div class="abs">${ab.map(([an,h,id])=>`<button type="button" class="ab${E[id]?' def':''}" data-s="${s}" data-a="${id}" aria-expanded="${sel===id}">${E[id]?SH:''}${an}${h?' <small>caché</small>':''}</button>`).join('')}</div>${a?`<div class="abd2"><b>${a[0]}</b>${AD[a[2]]||''}${E[a[2]]?`<br><span style="color:#2a9d63;font-weight:700">${E[a[2]].d}</span>`:''}</div>`:''}</li>`}).join(''):'<li class="empty6">Aucun Pokémon pour l’instant. Utilisez la recherche ci-dessus.</li>'}
   for(const el of document.querySelectorAll('.ana')){const t=+el.dataset.t,T=TEAMS[t];
     if(!T.length){el.innerHTML=`<h3>${t?'Équipe adverse':'Mon équipe'} : faiblesses</h3><p class="abn">Ajoutez des Pokémon pour voir le tableau.</p>`;continue}
     const rows=N.map(a=>{const vs=T.map(i=>multi(DX[i][3],a)),w=vs.filter(v=>v>1).length,r=vs.filter(v=>v<1).length;
@@ -442,6 +450,7 @@ for(const el of document.querySelectorAll('.team')){const t=+el.dataset.t,inp=el
   sug.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||TEAMS[t].length>=6)return;TEAMS[t].push(+b.dataset.i);saveT();inp.value='';sug.hidden=true;renderBat();const n=el.querySelector('input');if(!n.disabled)n.focus()});
   el.querySelector('.slots').addEventListener('keydown',e=>{const o=e.target.closest('.sl');if(o&&e.target===o&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openFiche(TEAMS[t][+o.dataset.o])}});
   el.querySelector('.slots').addEventListener('click',e=>{const x=e.target.closest('.x');if(x){TEAMS[t].splice(+x.dataset.s,1);bsa=null;saveT();renderBat();return}
+    const g=e.target.closest('.mg');if(g){const s=+g.dataset.s;TEAMS[t][s]=+g.dataset.n;bsa=null;saveT();renderBat();const f=el.querySelector(`.mg[data-s="${s}"]`);if(f)f.focus();return}
     const o=e.target.closest('.sl');if(o&&!e.target.closest('button')){openFiche(TEAMS[t][+o.dataset.o]);return}
     const a=e.target.closest('.ab');if(a){const s=+a.dataset.s;bsa=bsa&&bsa[0]===t&&bsa[1]===s&&bsa[2]===a.dataset.a?null:[t,s,a.dataset.a];renderBat();const f=el.querySelector(`.ab[data-s="${s}"][data-a="${a.dataset.a}"]`);if(f)f.focus()}});
   el.querySelector('.tclr').addEventListener('click',()=>{TEAMS[t]=[];bsa=null;saveT();renderBat()})}
