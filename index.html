@@ -379,7 +379,7 @@ function buildList(){list.innerHTML=C.map(([n,e,d,t],i)=>`<li data-k="${fold(n+'
   $('tot').textContent=C.length+' Pokémon';$('ltitle').textContent=DS[mode][2];q.placeholder='Rechercher un Pokémon…';filter()}
 function filter(){const v=fold(q.value.trim());let k=0;for(const li of list.children){const ok=!v||li.dataset.k.includes(v);li.hidden=!ok;if(ok)k++}
   $('count').textContent=v?(k?k+' résultat'+(k>1?'s':''):'Aucun Pokémon trouvé'):'Touchez un Pokémon pour voir ses forces et faiblesses.'}
-function setHead(t){const c1=t[0]?info(t[0])[1]:'#3b3f4a',c2=t[1]?info(t[1])[1]:c1;root.style.setProperty('--c1',c1);root.style.setProperty('--c2',c2);
+function setHead(t){const vs=!t.length&&mode==='combats',c1=t[0]?info(t[0])[1]:vs?'#e0393e':'#3b3f4a',c2=t[1]?info(t[1])[1]:vs?'#2f6fd6':c1;root.style.setProperty('--c1',c1);root.style.setProperty('--c2',c2);
   hero.innerHTML=t.length?t.map(chip).join(''):(mode==='combats'||mode==='pokeballs')?'':'<span class="ghost">'+(mode==='types'?'Aucun type choisi':'Aucun Pokémon choisi')+'</span>'}
 function renderC(){
   for(const b of list.querySelectorAll('button'))b.setAttribute('aria-current',+b.dataset.i===cur);
