@@ -197,7 +197,7 @@ button,input,a,select{touch-action:manipulation}
 .mvb{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;padding:5px 8px;border:0;border-radius:12px;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .mvb:hover{background:var(--bg)}.mvb[aria-expanded=true],.mvb[aria-current=true]{background:color-mix(in srgb,var(--mc,#888) 16%,var(--panel))}
 .mvb:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
-.mvx{flex:none;min-width:44px;font-size:12px;font-weight:800;color:var(--mute)}
+.mvx{flex:none;min-width:44px;white-space:nowrap;font-size:12px;font-weight:800;color:var(--mute)}
 .mvn{flex:1;min-width:0;font-weight:800;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mvt{flex:none;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center}.mvt svg{width:14px;height:14px}
 .mvc{flex:none;width:40px;text-align:center;font-size:11px;font-weight:800;border-radius:999px;padding:2px 0;color:#fff}
@@ -521,11 +521,11 @@ const dexIdx=()=>mode==='pokedex'?cur:MOV.cx[cur];
 function movesView(){if(!MOV){loadMoves();return '<div id="mvs" class="panel"><p class="abn mvwait">Chargement des attaques…</p></div>'}
   if(mode==='champions'){const ids=MOV.c[dexIdx()];return `<div id="mvs" class="panel"><h3>Attaques dans Pokémon Champions</h3>${ids?`<p class="sub">${ids.length} attaques. Touchez une attaque pour voir ce qu’elle fait.</p>${mvSearch(ids)}`:'<p class="abn">Les attaques de ce Pokémon dans Pokémon Champions ne sont pas encore dans la base de données utilisée par l’appli.</p>'}</div>`}
   const L=MOV.l[cur];if(!L)return '<div id="mvs" class="panel"><p class="abn">Aucune attaque connue pour ce Pokémon.</p></div>';
-  const [g,lv,tm,eg,tu]=L,pr=a=>{const o=[];for(let k=0;k<a.length;k+=2)o.push([a[k],a[k+1]]);return o},LV=pr(lv),TM=pr(tm);
+  const [g,lv,tm,eg,tu,zl=[]]=L,Z={};for(let k=0;k<zl.length;k+=2)Z[zl[k]]=zl[k+1];let zs=false;const zx=(i,l)=>{if(Z[i]===undefined||Z[i]===l)return '';zs=true;return '/'+(Z[i]||'Évol.')};const pr=a=>{const o=[];for(let k=0;k<a.length;k+=2)o.push([a[k],a[k+1]]);return o},LV=pr(lv),TM=pr(tm);
   const all=[...LV.map(x=>x[1]),...TM.map(x=>x[1]),...eg,...tu];
   const sw=`<div id="msw" role="group" aria-label="Classement"><button type="button" data-s="m" aria-pressed="${mvSort==='m'}">Par méthode</button><button type="button" data-s="a" aria-pressed="${mvSort==='a'}">A → Z</button></div>`;
   let body;if(mvSort==='a')body=mvSearch(all);else{const sec=(t,r)=>r.length?`<h4 class="mvh">${t}</h4><ul class="mvl">${r.join('')}</ul>`:'';
-    body=sec('Par niveau',LV.map(([l,i])=>mvRow(i,l?'Niv. '+l:'Évol.')))+sec('Par CT',TM.map(([n,i])=>mvRow(i,n<999?'CT'+String(n).padStart(3,'0'):'CT')))+sec('Par reproduction',eg.map(i=>mvRow(i,'Œuf')))+sec('Par tuteur',tu.map(i=>mvRow(i,'Tuteur')))+'<p class="abn">Les CS n’existent plus dans les jeux récents : ces attaques sont devenues des CT.</p>'}
+    body=sec('Par niveau',LV.map(([l,i])=>mvRow(i,(l?'Niv. '+l:'Évol.')+zx(i,l))))+(zs?'<p class="abn">Deux niveaux (ex. 58/55) : Écarlate et Violet / Légendes Pokémon : Z-A.</p>':'')+sec('Par CT',TM.map(([n,i])=>mvRow(i,n<999?'CT'+String(n).padStart(3,'0'):'CT')))+sec('Par reproduction',eg.map(i=>mvRow(i,'Œuf')))+sec('Par tuteur',tu.map(i=>mvRow(i,'Tuteur')))+'<p class="abn">Les CS n’existent plus dans les jeux récents : ces attaques sont devenues des CT.</p>'}
   return `<div id="mvs" class="panel"><h3>Attaques</h3><p class="sub">D’après Pokémon ${MOV.v[g]||'(jeu récent)'}. ${new Set(all).size} attaques.</p>${sw}${body}</div>`}
 function buildMvList(){const ty=$('mty');if(ty.options.length===1)ty.insertAdjacentHTML('beforeend',N.map(n=>`<option>${n}</option>`).join(''));
   $('mlist').innerHTML=mvAZ(Object.keys(MOV.m)).map(i=>mvRow(i)).join('');$('mtot').textContent=Object.keys(MOV.m).length+' attaques';mvFilter($('mlist'),$('mq').value,$('mty').value);
