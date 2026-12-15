@@ -183,7 +183,46 @@ button,input,a,select{touch-action:manipulation}
 #vt button[aria-selected=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
 #vt button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 #vt{flex-wrap:wrap}@media(max-width:600px){#vt{display:grid;grid-template-columns:1fr 1fr;gap:6px}#vt button{padding:0 8px;font-size:13px;white-space:nowrap;border-width:1.5px}}
-#evo{margin:0 0 14px}#evo h3{font-size:13px;color:var(--mute);margin:0 0 10px;font-weight:800}
+#evo{margin:0 0 14px}
+#dsw{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 0 14px;border-radius:999px;background:var(--bg)}
+#dsw button{min-height:40px;border:0;border-radius:999px;background:transparent;color:var(--mute);font:700 15px Nunito,sans-serif;cursor:pointer}
+#dsw button[aria-selected=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+#dsw button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+#mq,.mvq{width:100%;font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin:0 0 8px}
+#mty{width:100%;font:inherit;font-size:16px;min-height:40px;padding:0 10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin:0 0 6px}
+#mcount{color:var(--mute);font-size:13px;font-weight:600;margin:4px 2px 8px}
+.mvl{list-style:none;margin:0;padding:0}
+#mlist{max-height:60vh;overflow-y:auto;margin:0 -6px}
+@media(min-width:900px){#mlist{max-height:calc(100vh - 330px)}}
+.mvb{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;padding:5px 8px;border:0;border-radius:12px;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.mvb:hover{background:var(--bg)}.mvb[aria-expanded=true],.mvb[aria-current=true]{background:color-mix(in srgb,var(--mc,#888) 16%,var(--panel))}
+.mvb:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.mvx{flex:none;min-width:44px;font-size:12px;font-weight:800;color:var(--mute)}
+.mvn{flex:1;min-width:0;font-weight:800;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mvt{flex:none;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center}.mvt svg{width:14px;height:14px}
+.mvc{flex:none;width:40px;text-align:center;font-size:11px;font-weight:800;border-radius:999px;padding:2px 0;color:#fff}
+.mvc.c0{background:#8a8f99}.mvc.c1{background:#e0563e}.mvc.c2{background:#3a6fd8}
+.mvx:empty{display:none}
+.mvs{flex:none;width:30px;text-align:right;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.05}.mvs small{display:block;font-size:9px;color:var(--mute);font-weight:700}
+.mvd{margin:2px 8px 8px 8px;padding:8px 10px;border-radius:10px;background:var(--bg);font-size:14px}
+.mvh{margin:14px 0 4px;font-size:13px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.4px}
+#mvs{margin:0 0 14px}#mvs h3{font-size:13px;color:var(--mute);margin:0 0 6px;font-weight:800}
+#mvs .sub{font-size:13px;color:var(--mute);margin:0 0 10px}
+#msw{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 0 10px;border-radius:999px;background:var(--bg)}
+#msw button{min-height:36px;border:0;border-radius:999px;background:transparent;color:var(--mute);font:700 14px Nunito,sans-serif;cursor:pointer}
+#msw button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+#mvdet{margin:0 0 14px}#mvdet h2{margin:0 0 8px;font:600 26px Fredoka,sans-serif}
+#mvdet .kv{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+#mvdet .kv span{padding:6px 12px;border-radius:999px;background:var(--bg);font-weight:800;font-size:14px}
+#who{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+#who button{width:48px;height:48px;padding:4px;border-radius:12px;border:0;background:var(--bg);cursor:pointer}#who .pic{display:block}
+#who button:hover{background:color-mix(in srgb,var(--c1) 18%,var(--panel))}
+.slots .mvo{margin:0 8px 6px 56px}
+.slots .mvbt{min-height:32px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:700 13px Nunito,sans-serif;cursor:pointer}
+.slots .mvbt[aria-expanded=true]{background:var(--ink);color:var(--panel)}
+.slots .mvbox{margin:6px 8px 10px;padding:10px;border-radius:12px;background:var(--panel)}
+.slots .mvbox .mvl{max-height:50vh;overflow-y:auto}
+@media(max-width:600px){#vt button[data-v=types]{grid-column:1/-1}}#evo h3{font-size:13px;color:var(--mute);margin:0 0 10px;font-weight:800}
 #evo .en{display:flex;flex-direction:column;gap:0}
 #evo .eb{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:6px 12px 6px 6px;border-radius:14px;border:2px solid transparent;background:var(--bg);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 #evo .eb:hover{border-color:var(--line)}
@@ -239,7 +278,7 @@ button,input,a,select{touch-action:manipulation}
 .sug button,.slots .sl{display:flex;align-items:center;gap:8px;width:100%;min-height:50px;padding:4px 8px;border:0;border-radius:10px;background:transparent;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
 .sug button:hover,.sug button:focus-visible{background:var(--bg);outline:none}
 .slots{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.slots li{border-radius:12px;background:var(--bg)}
+.slots>li{border-radius:12px;background:var(--bg)}
 .slots .sl{cursor:default}
 .slots .x{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:var(--mute);font:700 20px Nunito,sans-serif;cursor:pointer}
 .slots .x:hover{background:var(--panel);color:var(--ink)}
@@ -263,7 +302,7 @@ button,input,a,select{touch-action:manipulation}
 .team .tclr{background:color-mix(in srgb,var(--tc) 14%,var(--panel));color:var(--tc)}
 .team input[type=search]{border-color:color-mix(in srgb,var(--tc) 35%,var(--line))}
 .team input[type=search]:focus{border-color:var(--tc)}
-.team .slots li{background:color-mix(in srgb,var(--tc) 7%,var(--bg));border-left:4px solid var(--tc)}
+.team .slots>li{background:color-mix(in srgb,var(--tc) 7%,var(--bg));border-left:4px solid var(--tc)}
 .mx{width:100%;border-collapse:separate;border-spacing:3px;font-size:13px;table-layout:fixed}
 .mx th{font-weight:700;color:var(--mute);padding:0}
 .mx th.tp{width:92px;text-align:left}
@@ -315,10 +354,12 @@ footer{color:var(--mute);font-size:13px;padding-bottom:28px}
 </section>
 <section id="out" aria-live="polite"></section>
 <section id="cpick" class="panel" hidden>
-<div class="head"><h2><span id="ltitle">Pokémon Champions</span><small id="tot"></small></h2></div>
+<div id="dsw" role="tablist" hidden><button type="button" role="tab" data-d="pk" aria-selected="true">Pokémon</button><button type="button" role="tab" data-d="mv" aria-selected="false">Attaques</button></div>
+<div id="mvp" hidden><div class="head"><h2>Attaques<small id="mtot"></small></h2></div><input id="mq" class="mvq" type="search" placeholder="Rechercher une attaque…" autocomplete="off" aria-label="Rechercher une attaque"><select id="mty" aria-label="Filtrer par type"><option value="">Tous les types</option></select><div id="mcount"></div><ul id="mlist" class="mvl"></ul></div>
+<div id="pkp"><div class="head"><h2><span id="ltitle">Pokémon Champions</span><small id="tot"></small></h2></div>
 <input id="q" type="search" placeholder="Rechercher un Pokémon…" autocomplete="off" aria-label="Rechercher un Pokémon">
 <div id="count"></div>
-<ul id="list"></ul>
+<ul id="list"></ul></div>
 </section>
 <section id="cout" aria-live="polite" hidden></section>
 <section id="bat" hidden>
@@ -470,6 +511,39 @@ function evoView(){if(!EVK){EVK={};SP2I={};for(const k in EVO)(EVK[EVO[k][0]]=EV
     return `<div class="en">${btn(i,s===sid&&!isM)}${li.length?`<ul class="ek">${li.join('')}</ul>`:''}</div>`};
   const tr=node(r),mg=tr.includes('mgc')?'<p class="abn">Les Méga-Évolutions (✦) ne sont pas des évolutions classiques : elles se font en combat, quand le Pokémon tient sa Méga-Gemme, et durent jusqu’à la fin du combat.</p>':'';
   return `<div id="evo" class="panel"><h3>Lignée d’évolution</h3>${!EVO[sid]&&!EVK[sid]&&!mg?'<p class="abn">Ce Pokémon n’évolue pas.</p>':tr}${mg}</div>`}
+let MOV=null,mload=null,dsub='pk',mcur=null,mvSort='m',MWHO=null;
+function loadMoves(){if(!mload)mload=fetch('attaques.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{MOV=j;if(mode==='pokedex'&&dsub==='mv')buildMvList();if(mode==='combats')renderBat();else if(DS[mode])renderC()}).catch(()=>{mload=null;for(const el of document.querySelectorAll('.mvwait'))el.textContent='Impossible de charger les attaques. Vérifiez la connexion puis réessayez.'});return mload}
+const CATN=['Statut','Phys.','Spé.'],CATL=['Statut','Physique','Spéciale'];
+const mvRow=(id,x='')=>{const m=MOV.m[id];if(!m)return'';const c=info(m[1])[1];return `<li data-k="${fold(m[0])}" data-t="${m[1]}"><button type="button" class="mvb" data-m="${id}" aria-expanded="false" style="--mc:${c}"><span class="mvx">${x}</span><span class="mvn">${m[0]}</span><i class="mvt" style="--c:${c}" title="${m[1]}">${ico(m[1])}</i><span class="mvc c${m[2]}" title="${CATL[m[2]]}">${CATN[m[2]]}</span><span class="mvs">${m[3]||'—'}<small>Puiss.</small></span><span class="mvs">${m[4]||'—'}<small>Préc.</small></span></button><p class="mvd" hidden>${m[6]}<br><b>PP ${m[5]}</b>${m[7]?` · Priorité ${m[7]>0?'+':''}${m[7]}`:''}</p></li>`};
+const mvAZ=ids=>[...new Set(ids)].sort((a,b)=>MOV.m[a]&&MOV.m[b]?MOV.m[a][0].localeCompare(MOV.m[b][0],'fr'):0);
+const mvSearch=(ids,ph='Rechercher une attaque…')=>`<input class="mvq" type="search" placeholder="${ph}" autocomplete="off" aria-label="Rechercher une attaque"><ul class="mvl">${mvAZ(ids).map(i=>mvRow(i)).join('')}</ul>`;
+const dexIdx=()=>mode==='pokedex'?cur:MOV.cx[cur];
+function movesView(){if(!MOV){loadMoves();return '<div id="mvs" class="panel"><p class="abn mvwait">Chargement des attaques…</p></div>'}
+  if(mode==='champions'){const ids=MOV.c[dexIdx()];return `<div id="mvs" class="panel"><h3>Attaques dans Pokémon Champions</h3>${ids?`<p class="sub">${ids.length} attaques. Touchez une attaque pour voir ce qu’elle fait.</p>${mvSearch(ids)}`:'<p class="abn">Les attaques de ce Pokémon dans Pokémon Champions ne sont pas encore dans la base de données utilisée par l’appli.</p>'}</div>`}
+  const L=MOV.l[cur];if(!L)return '<div id="mvs" class="panel"><p class="abn">Aucune attaque connue pour ce Pokémon.</p></div>';
+  const [g,lv,tm,eg,tu]=L,pr=a=>{const o=[];for(let k=0;k<a.length;k+=2)o.push([a[k],a[k+1]]);return o},LV=pr(lv),TM=pr(tm);
+  const all=[...LV.map(x=>x[1]),...TM.map(x=>x[1]),...eg,...tu];
+  const sw=`<div id="msw" role="group" aria-label="Classement"><button type="button" data-s="m" aria-pressed="${mvSort==='m'}">Par méthode</button><button type="button" data-s="a" aria-pressed="${mvSort==='a'}">A → Z</button></div>`;
+  let body;if(mvSort==='a')body=mvSearch(all);else{const sec=(t,r)=>r.length?`<h4 class="mvh">${t}</h4><ul class="mvl">${r.join('')}</ul>`:'';
+    body=sec('Par niveau',LV.map(([l,i])=>mvRow(i,l?'Niv. '+l:'Évol.')))+sec('Par CT',TM.map(([n,i])=>mvRow(i,n<999?'CT'+String(n).padStart(3,'0'):'CT')))+sec('Par reproduction',eg.map(i=>mvRow(i,'Œuf')))+sec('Par tuteur',tu.map(i=>mvRow(i,'Tuteur')))+'<p class="abn">Les CS n’existent plus dans les jeux récents : ces attaques sont devenues des CT.</p>'}
+  return `<div id="mvs" class="panel"><h3>Attaques</h3><p class="sub">D’après Pokémon ${MOV.v[g]||'(jeu récent)'}. ${new Set(all).size} attaques.</p>${sw}${body}</div>`}
+function buildMvList(){const ty=$('mty');if(ty.options.length===1)ty.insertAdjacentHTML('beforeend',N.map(n=>`<option>${n}</option>`).join(''));
+  $('mlist').innerHTML=mvAZ(Object.keys(MOV.m)).map(i=>mvRow(i)).join('');$('mtot').textContent=Object.keys(MOV.m).length+' attaques';mvFilter($('mlist'),$('mq').value,$('mty').value);
+  for(const b of $('mlist').querySelectorAll('.mvb'))b.setAttribute('aria-current',b.dataset.m===String(mcur))}
+function mvFilter(ul,q,ty){const v=fold(q.trim()),L=[...ul.children],S=v?fsearch(v,L.map(li=>li.dataset.k)):null,on=S&&new Set(S.r);let k=0;
+  L.forEach((li,i)=>{const ok=(!v||on.has(i))&&(!ty||li.dataset.t===ty);li.hidden=!ok;if(ok)k++});if(ul.id==='mlist')$('mcount').textContent=(v||ty)?(k?k+' attaque'+(k>1?'s':''):'Aucune attaque trouvée'):'Touchez une attaque pour voir sa fiche.'}
+function renderMv(){if(!MOV){cout.innerHTML='<div class="panel empty mvwait">Chargement des attaques…</div>';loadMoves();setHead([]);return}
+  if(mcur===null||!MOV.m[mcur]){cout.innerHTML=`<div class="panel empty">${ico('Normal')}Choisissez une attaque dans la liste.</div>`;setHead([]);return}
+  const m=MOV.m[mcur];setHead([m[1]]);
+  if(!MWHO){MWHO={};MOV.l.forEach((L,i)=>{if(!L||DX[i][0].startsWith('Méga-'))return;const s=new Set([...L[1].filter((_,k)=>k%2),...L[2].filter((_,k)=>k%2),...L[3],...L[4]]);for(const x of s)(MWHO[x]=MWHO[x]||[]).push(i)})}
+  const W=MWHO[mcur]||[];
+  cout.innerHTML=`<div id="mvdet" class="panel"><h2>${m[0]}</h2><div class="kv"><span style="background:${info(m[1])[1]};color:#fff">${m[1]}</span><span>${CATL[m[2]]}</span><span>Puissance ${m[3]||'—'}</span><span>Précision ${m[4]?m[4]+' %':'—'}</span><span>PP ${m[5]}</span>${m[7]?`<span>Priorité ${m[7]>0?'+':''}${m[7]}</span>`:''}</div><p>${m[6]}</p></div><div class="panel"><h3 class="mvh" style="margin-top:0">Pokémon qui l’apprennent (${W.length})</h3><div class="who" id="who">${W.map(i=>`<button type="button" data-i="${i}" title="${DX[i][0]}" aria-label="${DX[i][0]}">${mpic(i)}</button>`).join('')}</div></div>`}
+function setDsub(d){dsub=d;for(const b of $('dsw').children)b.setAttribute('aria-selected',b.dataset.d===d);$('pkp').hidden=d!=='pk';$('mvp').hidden=d!=='mv';if(d==='mv'){if(MOV)buildMvList();else loadMoves()}renderC()}
+$('dsw').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(b&&b.dataset.d!==dsub)setDsub(b.dataset.d)});
+$('mlist').addEventListener('click',e=>{const b=e.target.closest('.mvb');if(!b)return;e.stopPropagation();mcur=+b.dataset.m;for(const x of $('mlist').querySelectorAll('.mvb'))x.setAttribute('aria-current',x===b);renderMv();if(innerWidth<900)cout.scrollIntoView({block:'start'})},true);
+$('mty').addEventListener('change',()=>mvFilter($('mlist'),$('mq').value,$('mty').value));
+document.addEventListener('input',e=>{const q=e.target.closest('.mvq');if(!q)return;const ul=q.id==='mq'?$('mlist'):q.nextElementSibling;if(ul)mvFilter(ul,q.value,q.id==='mq'?$('mty').value:'')});
+document.addEventListener('click',e=>{const b=e.target.closest('.mvb');if(!b||b.closest('#mlist'))return;const d=b.nextElementSibling,o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);if(d)d.hidden=o});
 const art=k=>`<button type="button" class="art" id="artb" aria-label="Voir ${C[cur][0]} en grand" ><span class="arti" style="${sheet(k,124)}"></span></button>`;
 const phead=()=>`<div id="phead">${art(SP[mode][cur])}<div><h2 id="pname">${C[cur][0]}</h2><p>#${String(C[cur][2]).padStart(4,'0')}${fold(C[cur][0])!==fold(C[cur][1])?' · '+C[cur][1]:''}</p></div></div>`;
 const dots=t=>`<span class="dots">${t.map(x=>`<i style="--c:${info(x)[1]}" title="${x}">${ico(x)}</i>`).join('')}</span>`;
@@ -480,14 +554,16 @@ function filter(){const v=fold(q.value.trim()),L=[...list.children],S=v?fsearch(
 function setHead(t){const vs=!t.length&&mode==='combats',c1=t[0]?info(t[0])[1]:vs?'#2f6fd6':'#3b3f4a',c2=t[1]?info(t[1])[1]:vs?'#e0393e':c1;root.style.setProperty('--c1',c1);root.style.setProperty('--c2',c2);
   hero.innerHTML=t.length?t.map(chip).join(''):(mode==='combats'||mode==='pokeballs')?'':'<span class="ghost">'+(mode==='types'?'Aucun type choisi':'Aucun Pokémon choisi')+'</span>'}
 function renderC(){
+  if(mode==='pokedex'&&dsub==='mv'){renderMv();return}
   for(const b of list.querySelectorAll('button'))b.setAttribute('aria-current',+b.dataset.i===cur);
   CUR[mode]=cur;try{cur===null?localStorage.removeItem(DS[mode][1]):localStorage.setItem(DS[mode][1],cur)}catch(e){}
   if(cur===null){cout.innerHTML=`<div class="panel empty">${ico('Normal')}Choisissez un Pokémon dans la liste.</div>`;setHead([]);return}
   const t=C[cur][3],ab=C[cur][4],on=fx&&E[fx];setHead(t);
   const bk=fromBat&&mode==='pokedex'?'<button type="button" id="back">← Retour aux combats</button>':'';
   const dexm=mode==='pokedex';if(!dexm&&(view==='desc'||view==='evo'))view='types';
-  const vt=`<div id="vt" role="tablist"><button type="button" role="tab" data-v="types" aria-selected="${view==='types'}">Faiblesses et talents</button><button type="button" role="tab" data-v="stats" aria-selected="${view==='stats'}">Statistiques</button>${dexm?`<button type="button" role="tab" data-v="evo" aria-selected="${view==='evo'}">Évolution</button>`:''}${dexm?`<button type="button" role="tab" data-v="desc" aria-selected="${view==='desc'}">Descriptions</button>`:''}</div>`;
+  const vt=`<div id="vt" role="tablist"><button type="button" role="tab" data-v="types" aria-selected="${view==='types'}">Faiblesses et talents</button><button type="button" role="tab" data-v="stats" aria-selected="${view==='stats'}">Statistiques</button><button type="button" role="tab" data-v="moves" aria-selected="${view==='moves'}">Attaques</button>${dexm?`<button type="button" role="tab" data-v="evo" aria-selected="${view==='evo'}">Évolution</button>`:''}${dexm?`<button type="button" role="tab" data-v="desc" aria-selected="${view==='desc'}">Descriptions</button>`:''}</div>`;
   if(view==='stats'){cout.innerHTML=`${bk}${phead()}${vt}${stats()}`;return}
+  if(view==='moves'){cout.innerHTML=`${bk}${phead()}${vt}${movesView()}`;return}
   if(view==='evo'){cout.innerHTML=`${bk}${phead()}${vt}${evoView()}`;return}
   if(dexm&&view==='desc'){const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
     const l=DESC&&DESC[C[cur][2]];
@@ -517,12 +593,14 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeLB();if(e.key==='Tab'&&!
 cout.addEventListener('click',e=>{if(e.target.closest('#back')){fromBat=false;setMode('combats');scrollTo(0,0);return}
   if(e.target.closest('#artb')){openLB();return}
   const eb=e.target.closest('.eb');if(eb){cur=+eb.dataset.i;fx=null;sa=null;renderC();const lb=list.querySelector(`button[data-i="${cur}"]`);if(lb)lb.scrollIntoView({block:'nearest'});const f=document.querySelector('.eb[aria-current=true]');if(f)f.focus();return}
+  const ms=e.target.closest('#msw button');if(ms){mvSort=ms.dataset.s;renderC();const f=document.querySelector(`#msw button[data-s="${mvSort}"]`);if(f)f.focus();return}
+  const wh=e.target.closest('#who button');if(wh){cur=+wh.dataset.i;fx=null;sa=null;view='moves';setDsub('pk');const lb=list.querySelector(`button[data-i="${cur}"]`);if(lb)lb.scrollIntoView({block:'nearest'});cout.scrollIntoView({block:'start'});return}
   const v=e.target.closest('#vt button');if(v){view=v.dataset.v;renderC();const f=document.querySelector(`#vt button[data-v="${view}"]`);if(f)f.focus();return}
   const a=e.target.closest('#app');if(a){fx=fx===a.dataset.a?null:a.dataset.a;renderC();return}
   const b=e.target.closest('.ab');if(!b)return;sa=sa===b.dataset.a?null:b.dataset.a;renderC();const f=document.querySelector(`.ab[data-a="${b.dataset.a}"]`);if(f)f.focus()});
 function setMode(m){if(m!=='pokedex')fromBat=false;if(!DS[m]&&m!=='combats'&&m!=='pokeballs')m='types';mode=m;const c=!!DS[m];
   for(const [id,v] of [['tab-types','types'],['tab-champ','champions'],['tab-bat','combats'],['tab-dex','pokedex'],['tab-ball','pokeballs']])$(id).setAttribute('aria-selected',m===v);
-  $('pick').hidden=m!=='types';out.hidden=m!=='types';$('cpick').hidden=!c;cout.hidden=!c;$('bat').hidden=m!=='combats';$('balls').hidden=m!=='pokeballs';
+  $('pick').hidden=m!=='types';out.hidden=m!=='types';$('cpick').hidden=!c;$('dsw').hidden=m!=='pokedex';if(m!=='pokedex'&&dsub!=='pk'){dsub='pk';$('pkp').hidden=false;$('mvp').hidden=true;for(const b of $('dsw').children)b.setAttribute('aria-selected',b.dataset.d==='pk')}cout.hidden=!c;$('bat').hidden=m!=='combats';$('balls').hidden=m!=='pokeballs';
   if(m==='combats'){renderBat();setHead([])}else if(m==='pokeballs'){renderBalls();setHead([])}else if(c){if(lm!==m){C=DS[m][0];cur=CUR[m];fx=null;sa=null;lm=m;buildList()}renderC()}else render();
   const h=m!=='types'?'#'+m:'';if(location.hash!==h)history.replaceState(null,'',h||location.pathname)}
 $('tab-types').addEventListener('click',()=>setMode('types'));
@@ -534,7 +612,7 @@ const BALLS=[["Classiques",[["Poké Ball","data:image/png;base64,iVBORw0KGgoAAAA
 let ballsDone=false;
 function renderBalls(){if(ballsDone)return;ballsDone=true;const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
   $('balls').innerHTML=BALLS.map(([g,l])=>`<section class="panel bgrp"><h2>${g}</h2><ul class="bl">${l.map(([n,img,rt,fx,fl])=>`<li><img src="${img}" alt="" width="60" height="60"><div><h3>${esc(n)}</h3><span class="rt">${esc(rt)}</span>${fx?`<p>${esc(fx)}</p>`:''}${fl?`<p class="fl">${esc(fl)}</p>`:''}</div></li>`).join('')}</ul></section>`).join('')+'<p class="abn">Taux de capture des jeux les plus récents. Le multiplicateur s’applique au taux de capture du Pokémon.</p>'}
-let TEAMS=[[],[]],bsa=null,DXK=null;
+let TEAMS=[[],[]],bsa=null,DXK=null,bmv=null;
 try{const v=JSON.parse(localStorage.getItem('pk-teams')||'null');if(Array.isArray(v)&&v.length===2)TEAMS=v.map(t=>Array.isArray(t)?t.filter(i=>Number.isInteger(i)&&DX[i]).slice(0,6):[])}catch(e){}
 let TA=[[],[]];try{const v=JSON.parse(localStorage.getItem('pk-tabs')||'null');if(Array.isArray(v)&&v.length===2)TA=v.map(a=>Array.isArray(a)?a:[])}catch(e){}
 TA=TEAMS.map((T,t)=>T.map((_,s)=>TA[t][s]===undefined?null:TA[t][s]));
@@ -587,7 +665,7 @@ function renderBat(){renderSpd();
     el.querySelector('.slots').innerHTML=T.length?T.map((i,s)=>{const [n,e,d,ty,ab]=DX[i];
       const sel=bsa&&bsa[0]===t&&bsa[1]===s?bsa[2]:null,a=sel&&ab.find(x=>x[2]===sel);
       return `<li><div class="sl" role="button" tabindex="0" data-o="${s}" aria-label="Voir la fiche de ${n}">${mpic(i)}<span class="nm">${n}<small>${e}</small></span>${dots(ty)}<button type="button" class="x" data-s="${s}" aria-label="Retirer ${n}">×</button></div>${(()=>{const cy=megaCycle(i);if(!cy)return'';const nx=cy[(cy.indexOf(i)+1)%cy.length],isM=n.startsWith('Méga-');
-        return `<div class="mgr"><button type="button" class="mg${isM?' on':''}" data-s="${s}" data-n="${nx}">${nx===cy[0]?'↺ Revenir à la forme normale':'✦ Passer en '+DX[nx][0]}</button></div>`})()}<div class="abs">${ab.map(([an,h,id])=>`<button type="button" class="ab${E[id]?' def':''}" data-s="${s}" data-a="${id}" aria-expanded="${sel===id}" aria-pressed="${effA(t,s)===id}">${E[id]?SH:''}${an}${h?' <small>caché</small>':''}</button>`).join('')}</div>${a?`<div class="abd2"><b>${a[0]}</b>${AD[a[2]]||''}${E[a[2]]?`<br><span style="color:#2a9d63;font-weight:700">${E[a[2]].d}</span>`:''}${TX(E[a[2]])?`<br><button type="button" class="apb" data-s="${s}" data-a="${a[2]}" aria-pressed="${effA(t,s)===a[2]}">${effA(t,s)===a[2]?'Retirer du tableau':'Appliquer au tableau'}</button>`:''}</div>`:''}</li>`}).join(''):'<li class="empty6">Aucun Pokémon pour l’instant. Utilisez la recherche ci-dessus.</li>'}
+        return `<div class="mgr"><button type="button" class="mg${isM?' on':''}" data-s="${s}" data-n="${nx}">${nx===cy[0]?'↺ Revenir à la forme normale':'✦ Passer en '+DX[nx][0]}</button></div>`})()}${(()=>{const op=bmv&&bmv[0]===t&&bmv[1]===s;return `<div class="mvo"><button type="button" class="mvbt" data-s="${s}" aria-expanded="${op}">⚔ Attaques Champions</button></div>${op?`<div class="mvbox">${!MOV?'<p class="abn mvwait">Chargement des attaques…</p>':MOV.c[i]?mvSearch(MOV.c[i]):'<p class="abn">Les attaques de ce Pokémon dans Pokémon Champions ne sont pas encore dans la base de données utilisée par l’appli.</p>'}</div>`:''}`})()}<div class="abs">${ab.map(([an,h,id])=>`<button type="button" class="ab${E[id]?' def':''}" data-s="${s}" data-a="${id}" aria-expanded="${sel===id}" aria-pressed="${effA(t,s)===id}">${E[id]?SH:''}${an}${h?' <small>caché</small>':''}</button>`).join('')}</div>${a?`<div class="abd2"><b>${a[0]}</b>${AD[a[2]]||''}${E[a[2]]?`<br><span style="color:#2a9d63;font-weight:700">${E[a[2]].d}</span>`:''}${TX(E[a[2]])?`<br><button type="button" class="apb" data-s="${s}" data-a="${a[2]}" aria-pressed="${effA(t,s)===a[2]}">${effA(t,s)===a[2]?'Retirer du tableau':'Appliquer au tableau'}</button>`:''}</div>`:''}</li>`}).join(''):'<li class="empty6">Aucun Pokémon pour l’instant. Utilisez la recherche ci-dessus.</li>'}
   for(const el of document.querySelectorAll('.ana')){const t=+el.dataset.t,T=TEAMS[t];
     if(!T.length){el.innerHTML=`<h3>${t?'Équipe adverse':'Mon équipe'} : tableau des types</h3><p class="abn">Ajoutez des Pokémon pour voir le tableau.</p>`;continue}
     const EF=T.map((i,s)=>effA(t,s)),MM=T.map((i,s)=>mfx(DX[i][3],EF[s]&&E[EF[s]]));
@@ -603,8 +681,10 @@ for(const el of document.querySelectorAll('.team')){const t=+el.dataset.t,inp=el
   inp.addEventListener('keydown',e=>{if(e.key==='Enter'){const b=sug.querySelector('button');if(b){e.preventDefault();b.click()}}if(e.key==='Escape'){sug.hidden=true}});
   sug.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||TEAMS[t].length>=6)return;TEAMS[t].push(+b.dataset.i);TA[t].push(null);saveT();inp.value='';sug.hidden=true;renderBat();const n=el.querySelector('input');if(!n.disabled)n.focus()});
   el.querySelector('.slots').addEventListener('keydown',e=>{const o=e.target.closest('.sl');if(o&&e.target===o&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openFiche(TEAMS[t][+o.dataset.o])}});
-  el.querySelector('.slots').addEventListener('click',e=>{const x=e.target.closest('.x');if(x){TEAMS[t].splice(+x.dataset.s,1);TA[t].splice(+x.dataset.s,1);bsa=null;saveT();renderBat();return}
+  el.querySelector('.slots').addEventListener('click',e=>{const x=e.target.closest('.x');if(x){TEAMS[t].splice(+x.dataset.s,1);TA[t].splice(+x.dataset.s,1);bsa=null;bmv=null;saveT();renderBat();return}
     const g=e.target.closest('.mg');if(g){const s=+g.dataset.s;TEAMS[t][s]=+g.dataset.n;TA[t][s]=null;bsa=null;saveT();renderBat();const f=el.querySelector(`.mg[data-s="${s}"]`);if(f)f.focus();return}
+    const mb=e.target.closest('.mvbt');if(mb){const s=+mb.dataset.s;bmv=bmv&&bmv[0]===t&&bmv[1]===s?null:[t,s];if(bmv&&!MOV)loadMoves();renderBat();const f=el.querySelector(`.mvbt[data-s="${s}"]`);if(f)f.focus();return}
+    if(e.target.closest('.mvbox'))return;
     const p=e.target.closest('.apb');if(p){const s=+p.dataset.s;TA[t][s]=effA(t,s)===p.dataset.a?'':p.dataset.a;saveT();renderBat();const f=el.querySelector(`.apb[data-s="${s}"]`);if(f)f.focus();return}
     const o=e.target.closest('.sl');if(o&&!e.target.closest('button')){openFiche(TEAMS[t][+o.dataset.o]);return}
     const a=e.target.closest('.ab');if(a){const s=+a.dataset.s;bsa=bsa&&bsa[0]===t&&bsa[1]===s&&bsa[2]===a.dataset.a?null:[t,s,a.dataset.a];renderBat();const f=el.querySelector(`.ab[data-s="${s}"][data-a="${a.dataset.a}"]`);if(f)f.focus()}});
