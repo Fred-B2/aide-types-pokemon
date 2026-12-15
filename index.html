@@ -184,6 +184,8 @@ button,input,a,select{touch-action:manipulation}
 #vt button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 #vt{flex-wrap:wrap}@media(max-width:600px){#vt{display:grid;grid-template-columns:1fr 1fr;gap:6px}#vt button{padding:0 8px;font-size:13px;white-space:nowrap;border-width:1.5px}}
 #evo{margin:0 0 14px}
+#gospd{display:block;width:100%;min-height:48px;margin:0 0 14px;border-radius:999px;border:0;background:#1aa1a8;color:#fff;font:800 15px Nunito,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(26,161,168,.3)}
+#gospd:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 #dsw{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 0 14px;border-radius:999px;background:var(--bg)}
 #dsw button{min-height:40px;border:0;border-radius:999px;background:transparent;color:var(--mute);font:700 15px Nunito,sans-serif;cursor:pointer}
 #dsw button[aria-selected=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
@@ -208,7 +210,7 @@ button,input,a,select{touch-action:manipulation}
 .mvh{margin:14px 0 4px;font-size:13px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.4px}
 #mvs{margin:0 0 14px}#mvs h3{font-size:13px;color:var(--mute);margin:0 0 6px;font-weight:800}
 #mvs .sub{font-size:13px;color:var(--mute);margin:0 0 10px}
-#msw{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 0 10px;border-radius:999px;background:var(--bg)}
+#msw{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;padding:4px;margin:0 0 10px;border-radius:999px;background:var(--bg)}
 #msw button{min-height:36px;border:0;border-radius:999px;background:transparent;color:var(--mute);font:700 14px Nunito,sans-serif;cursor:pointer}
 #msw button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
 #mvdet{margin:0 0 14px}#mvdet h2{margin:0 0 8px;font:600 26px Fredoka,sans-serif}
@@ -363,6 +365,7 @@ footer{color:var(--mute);font-size:13px;padding-bottom:28px}
 </section>
 <section id="cout" aria-live="polite" hidden></section>
 <section id="bat" hidden>
+<button type="button" id="gospd">⚡ Aller au comparateur de vitesse</button>
 <div class="teams">
 <div class="team panel" data-t="0"><div class="head"><h2>Mon équipe<small class="tc"></small></h2><button type="button" class="tclr">Vider</button></div><div class="srch"><input type="search" placeholder="Ajouter un Pokémon…" autocomplete="off" aria-label="Ajouter un Pokémon à mon équipe"><ul class="sug" hidden></ul></div><ul class="slots"></ul></div>
 <div class="team panel" data-t="1"><div class="head"><h2>Équipe adverse<small class="tc"></small></h2><button type="button" class="tclr">Vider</button></div><div class="srch"><input type="search" placeholder="Ajouter un Pokémon…" autocomplete="off" aria-label="Ajouter un Pokémon à l’équipe adverse"><ul class="sug" hidden></ul></div><ul class="slots"></ul></div>
@@ -523,8 +526,8 @@ function movesView(){if(!MOV){loadMoves();return '<div id="mvs" class="panel"><p
   const L=MOV.l[cur];if(!L)return '<div id="mvs" class="panel"><p class="abn">Aucune attaque connue pour ce Pokémon.</p></div>';
   const [g,lv,tm,eg,tu,zl=[]]=L,Z={};for(let k=0;k<zl.length;k+=2)Z[zl[k]]=zl[k+1];let zs=false;const zx=(i,l)=>{if(Z[i]===undefined||Z[i]===l)return '';zs=true;return '/'+(Z[i]||'Évol.')};const pr=a=>{const o=[];for(let k=0;k<a.length;k+=2)o.push([a[k],a[k+1]]);return o},LV=pr(lv),TM=pr(tm);
   const all=[...LV.map(x=>x[1]),...TM.map(x=>x[1]),...eg,...tu];
-  const sw=`<div id="msw" role="group" aria-label="Classement"><button type="button" data-s="m" aria-pressed="${mvSort==='m'}">Par méthode</button><button type="button" data-s="a" aria-pressed="${mvSort==='a'}">A → Z</button></div>`;
-  let body;if(mvSort==='a')body=mvSearch(all);else{const sec=(t,r)=>r.length?`<h4 class="mvh">${t}</h4><ul class="mvl">${r.join('')}</ul>`:'';
+  const sw=`<div id="msw" role="group" aria-label="Classement"><button type="button" data-s="m" aria-pressed="${mvSort==='m'}">Par méthode</button><button type="button" data-s="a" aria-pressed="${mvSort==='a'}">A → Z</button><button type="button" data-s="c" aria-pressed="${mvSort==='c'}">Champions</button></div>`;
+  let body;if(mvSort==='c'){const ci=MOV.c[cur];body=ci?`<p class="sub">${ci.length} attaques disponibles dans Pokémon Champions.</p>${mvSearch(ci)}`:'<p class="abn">Ce Pokémon n’est pas dans Pokémon Champions, ou ses attaques n’y sont pas encore dans la base de données utilisée par l’appli.</p>'}else if(mvSort==='a')body=mvSearch(all);else{const sec=(t,r)=>r.length?`<h4 class="mvh">${t}</h4><ul class="mvl">${r.join('')}</ul>`:'';
     body=sec('Par niveau',LV.map(([l,i])=>mvRow(i,(l?'Niv. '+l:'Évol.')+zx(i,l))))+(zs?'<p class="abn">Deux niveaux (ex. 58/55) : Écarlate et Violet / Légendes Pokémon : Z-A.</p>':'')+sec('Par CT',TM.map(([n,i])=>mvRow(i,n<999?'CT'+String(n).padStart(3,'0'):'CT')))+sec('Par reproduction',eg.map(i=>mvRow(i,'Œuf')))+sec('Par tuteur',tu.map(i=>mvRow(i,'Tuteur')))+'<p class="abn">Les CS n’existent plus dans les jeux récents : ces attaques sont devenues des CT.</p>'}
   return `<div id="mvs" class="panel"><h3>Attaques</h3><p class="sub">D’après Pokémon ${MOV.v[g]||'(jeu récent)'}. ${new Set(all).size} attaques.</p>${sw}${body}</div>`}
 function buildMvList(){const ty=$('mty');if(ty.options.length===1)ty.insertAdjacentHTML('beforeend',N.map(n=>`<option>${n}</option>`).join(''));
@@ -654,6 +657,7 @@ function renderSpd(){const el=$('spd');if(!el)return;
   <div class="wx"><span>Météo</span><span class="seg">${WX.map(([v,l])=>`<button type="button" data-act="w" data-v="${v}" aria-pressed="${SPD.w===v}">${l}</button>`).join('')}</span></div>
   <div class="wx"><span>Effet</span><button type="button" class="trb" data-act="tr" aria-pressed="${tr}">${tr?'Distorsion active':'Distorsion'}</button></div>
   <div class="sides">${side(0)}${side(1)}</div>${vd}`}
+$('gospd').addEventListener('click',()=>{const el=$('spd');el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});el.setAttribute('tabindex','-1');el.focus({preventScroll:true})});
 $('spd').addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;const a=b.dataset.act,t=+b.dataset.t,v=b.dataset.v,P=SPD.p[t];
   if(a==='w')SPD.w=v;else if(a==='tr')SPD.tr=!SPD.tr;else if(a==='pk'){P.s=+v;delete P.a}else if(a==='a')P.a=v;else if(a==='sc')P.sc=P.sc?0:1;else if(a==='tw')P.tw=P.tw?0:1;else if(a==='mg'){TEAMS[t][P.s]=+v;TA[t][P.s]=null;delete P.a;bsa=null;saveT();saveS();renderBat();const f=$('spd').querySelector(`button[data-act="mg"][data-t="${t}"]`);if(f)f.focus();return}else if(a==='spm')P.sp=P.sp<32?32:0;else if(a==='sp')P.sp=Math.max(0,Math.min(32,P.sp+ +v));else if(a==='n')P.n=+v;else if(a==='st')P.st=Math.max(-6,Math.min(6,P.st+ +v));
   saveS();renderSpd();const sel=a==='tr'?'button[data-act="tr"]':a==='w'?`button[data-act="w"][data-v="${v}"]`:`button[data-act="${a}"][data-t="${t}"]${a==='spm'||a==='sc'||a==='tw'?'':`[data-v="${v}"]`}`;const f=$('spd').querySelector(sel);if(f)f.focus()});
