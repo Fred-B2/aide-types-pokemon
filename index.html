@@ -150,7 +150,14 @@ header .w{padding-bottom:24px}
 #spd .stp input{width:52px;min-height:36px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink)}
 #spd .trb{min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid #8b5cf6;background:var(--panel);color:light-dark(#6d3fd6,#b79bff);font:700 13px Nunito,sans-serif;cursor:pointer}
 #spd .trb[aria-pressed=true]{background:#8b5cf6;color:#fff}
-#spd .abt[aria-pressed=true]{background:#2a9d63;border-color:#2a9d63;color:#fff}
+button,input,a,select{touch-action:manipulation}
+#spd .stp input{font-size:16px}
+#spd .stp .mx32{width:auto;padding:0 10px;font-size:13px;border-color:var(--tc);color:var(--tc)}
+#spd .row.tal{align-items:flex-start}#spd .row.tal .seg{justify-content:flex-end}
+#spd .seg button small{font-weight:700;opacity:.8}
+#spd .abt{border-color:#2a9d63}
+#spd .wab{margin:6px 0 0;font-size:13px;font-weight:700;color:#2a9d63;text-align:right}
+#spd .seg .abt[aria-pressed=true]{background:#2a9d63;border-color:#2a9d63;color:#fff}
 #spd .big{display:flex;align-items:baseline;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
 #spd .big b{font:600 34px Fredoka,sans-serif;color:var(--tc);font-variant-numeric:tabular-nums}
 #spd .big small{color:var(--mute);font-weight:700;font-size:13px}
@@ -512,7 +519,7 @@ try{const v=JSON.parse(localStorage.getItem('pk-spd')||'null');if(v&&Array.isArr
 const saveS=()=>{try{localStorage.setItem('pk-spd',JSON.stringify(SPD))}catch(e){}};
 const baseSpe=i=>+(STC.pokedex=STC.pokedex||STS.pokedex.split(','))[i].split('.')[5];
 function spdCalc(t){const P=SPD.p[t],i=TEAMS[t][P.s],b=baseSpe(i);let v=Math.floor((b+20+P.sp)*[1,1.1,.9][P.n===1?1:P.n===-1?2:0]);
-  const st=P.st;v=Math.floor(v*(st>=0?(2+st)/2:2/(2-st)));const wa=SPD.w&&DX[i][4].find(x=>WAB[x[2]]===SPD.w);if(wa&&P.ab)v*=2;return {i,b,v,wa}}
+  const st=P.st;v=Math.floor(v*(st>=0?(2+st)/2:2/(2-st)));const ab=DX[i][4],ea=ab.find(x=>x[2]===P.a)||(SPD.w&&ab.find(x=>WAB[x[2]]===SPD.w))||ab[0],wa=SPD.w&&WAB[ea[2]]===SPD.w?ea:null;if(wa)v*=2;return {i,b,v,wa,ea}}
 function renderSpd(){const el=$('spd');if(!el)return;
   if(!TEAMS[0].length||!TEAMS[1].length){el.innerHTML='<h3>Comparateur de vitesse</h3><p class="abn">Ajoutez au moins un Pokémon dans chaque équipe pour comparer leurs vitesses.</p>';return}
   for(const t of [0,1])if(SPD.p[t].s>=TEAMS[t].length)SPD.p[t].s=0;
@@ -520,19 +527,19 @@ function renderSpd(){const el=$('spd');if(!el)return;
   const side=t=>{const P=SPD.p[t],r=R[t];return `<div class="side" data-t="${t}"><h4>${t?'Adversaire':'Mon Pokémon'}</h4>
     <div class="pks" role="group" aria-label="Choisir le Pokémon">${TEAMS[t].map((i,s)=>`<button type="button" data-t="${t}" data-act="pk" data-v="${s}" aria-pressed="${s===P.s}" aria-label="${DX[i][0]}">${mpic(i)}</button>`).join('')}</div>
     <div class="row"><span>${DX[r.i][0]}</span><span>Vitesse de base ${r.b}</span></div>
-    <div class="row"><span>Points de stats</span><span class="stp"><button type="button" data-t="${t}" data-act="sp" data-v="-1" aria-label="Retirer un point">−</button><input type="number" inputmode="numeric" min="0" max="32" value="${P.sp}" data-t="${t}" aria-label="Points en Vitesse (0 à 32)"><button type="button" data-t="${t}" data-act="sp" data-v="1" aria-label="Ajouter un point">+</button></span></div>
+    <div class="row"><span>Points de stats</span><span class="stp"><button type="button" data-t="${t}" data-act="sp" data-v="-1" aria-label="Retirer un point">−</button><input type="number" inputmode="numeric" min="0" max="32" value="${P.sp}" data-t="${t}" aria-label="Points en Vitesse (0 à 32)"><button type="button" data-t="${t}" data-act="sp" data-v="1" aria-label="Ajouter un point">+</button><button type="button" class="mx32" data-t="${t}" data-act="spm">${P.sp<32?'32':'0'}</button></span></div>
     <div class="row"><span>Nature</span><span class="seg">${[[-1,'−10 %'],[0,'Neutre'],[1,'+10 %']].map(([v,l])=>`<button type="button" data-t="${t}" data-act="n" data-v="${v}" aria-pressed="${P.n===v}">${l}</button>`).join('')}</span></div>
     <div class="row"><span>Bonus / malus</span><span class="stp"><button type="button" data-t="${t}" data-act="st" data-v="-1" aria-label="Malus de Vitesse">−</button><output>${P.st>0?'+':''}${P.st}</output><button type="button" data-t="${t}" data-act="st" data-v="1" aria-label="Bonus de Vitesse">+</button></span></div>
-    ${r.wa?`<div class="row"><span>Talent</span><button type="button" class="abt" data-t="${t}" data-act="ab" aria-pressed="${!!P.ab}">${r.wa[0]} ×2</button></div>`:''}
-    <div class="big"><small>Vitesse au niveau 50</small><b>${r.v}</b></div></div>`};
+    ${`<div class="row tal"><span>Talent</span><span class="seg">${DX[r.i][4].map(([n,h,id])=>`<button type="button" class="${WAB[id]?'abt':''}" data-t="${t}" data-act="a" data-v="${id}" aria-pressed="${r.ea[2]===id}">${n}${WAB[id]?` <small>×2 ${WX.find(w=>w[0]===WAB[id])[1].toLowerCase()}</small>`:''}</button>`).join('')}</span></div>`}
+    <div class="big"><small>Vitesse au niveau 50</small><b>${r.v}</b></div>${r.wa?`<p class="wab">${r.wa[0]} double la Vitesse.</p>`:''}</div>`};
   const tr=!!SPD.tr,d=(R[0].v-R[1].v)*(tr?-1:1),why=tr?' Distorsion : le plus lent agit en premier.':'',vd=d>0?`<p class="vd w0">${DX[R[0].i][0]} attaque en premier (${R[0].v} contre ${R[1].v}).${why}</p>`:d<0?`<p class="vd w1">${DX[R[1].i][0]} attaque en premier (${R[1].v} contre ${R[0].v}).${why}</p>`:`<p class="vd">Égalité à ${R[0].v} : l’ordre est tiré au hasard.</p>`;
   el.innerHTML=`<h3>Comparateur de vitesse</h3><p class="abn">Niveau 50, comme dans Pokémon Champions. Jusqu’à 32 points de stats en Vitesse.</p>
   <div class="wx"><span>Météo</span><span class="seg">${WX.map(([v,l])=>`<button type="button" data-act="w" data-v="${v}" aria-pressed="${SPD.w===v}">${l}</button>`).join('')}</span></div>
   <div class="wx"><span>Effet</span><button type="button" class="trb" data-act="tr" aria-pressed="${tr}">${tr?'Distorsion active':'Distorsion'}</button></div>
   <div class="sides">${side(0)}${side(1)}</div>${vd}`}
 $('spd').addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;const a=b.dataset.act,t=+b.dataset.t,v=b.dataset.v,P=SPD.p[t];
-  if(a==='w')SPD.w=v;else if(a==='tr')SPD.tr=!SPD.tr;else if(a==='pk'){P.s=+v;P.ab=1}else if(a==='sp')P.sp=Math.max(0,Math.min(32,P.sp+ +v));else if(a==='n')P.n=+v;else if(a==='st')P.st=Math.max(-6,Math.min(6,P.st+ +v));else if(a==='ab')P.ab=P.ab?0:1;
-  saveS();renderSpd();const sel=a==='tr'?'button[data-act="tr"]':a==='w'?`button[data-act="w"][data-v="${v}"]`:`button[data-act="${a}"][data-t="${t}"]${a==='ab'?'':`[data-v="${v}"]`}`;const f=$('spd').querySelector(sel);if(f)f.focus()});
+  if(a==='w')SPD.w=v;else if(a==='tr')SPD.tr=!SPD.tr;else if(a==='pk'){P.s=+v;delete P.a}else if(a==='a')P.a=v;else if(a==='spm')P.sp=P.sp<32?32:0;else if(a==='sp')P.sp=Math.max(0,Math.min(32,P.sp+ +v));else if(a==='n')P.n=+v;else if(a==='st')P.st=Math.max(-6,Math.min(6,P.st+ +v));
+  saveS();renderSpd();const sel=a==='tr'?'button[data-act="tr"]':a==='w'?`button[data-act="w"][data-v="${v}"]`:`button[data-act="${a}"][data-t="${t}"]${a==='spm'?'':`[data-v="${v}"]`}`;const f=$('spd').querySelector(sel);if(f)f.focus()});
 $('spd').addEventListener('change',e=>{const n=e.target.closest('input[data-t]');if(!n)return;const t=+n.dataset.t;SPD.p[t].sp=Math.max(0,Math.min(32,Math.round(+n.value)||0));saveS();renderSpd();const f=$('spd').querySelector(`input[data-t="${t}"]`);if(f)f.focus()});
 function renderBat(){renderSpd();
   for(const el of document.querySelectorAll('.team')){const t=+el.dataset.t,T=TEAMS[t];
