@@ -138,6 +138,7 @@ header .w{padding-bottom:24px}
 #vt button{min-height:40px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:700 14px Nunito,sans-serif;cursor:pointer}
 #vt button[aria-selected=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
 #vt button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#vt{flex-wrap:wrap}@media(max-width:600px){#vt{flex-wrap:nowrap;gap:4px}#vt button{flex:1 1 auto;padding:0 8px;font-size:12.5px;white-space:nowrap;border-width:1.5px}}
 .ds{margin:0;padding:0;list-style:none}
 .ds li{padding:12px 0;border-top:1px solid var(--line)}
 .ds li:first-child{border-top:0;padding-top:0}
@@ -410,7 +411,9 @@ function renderC(){
   if(cur===null){cout.innerHTML=`<div class="panel empty">${ico('Normal')}Choisissez un Pokémon dans la liste.</div>`;setHead([]);return}
   const t=C[cur][3],ab=C[cur][4],on=fx&&E[fx];setHead(t);
   const bk=fromBat&&mode==='pokedex'?'<button type="button" id="back">← Retour aux combats</button>':'';
-  const dexm=mode==='pokedex',vt=dexm?`<div id="vt" role="tablist"><button type="button" role="tab" data-v="types" aria-selected="${view!=='desc'}">Faiblesses et talents</button><button type="button" role="tab" data-v="desc" aria-selected="${view==='desc'}">Descriptions</button></div>`:'';
+  const dexm=mode==='pokedex';if(!dexm&&view==='desc')view='types';
+  const vt=`<div id="vt" role="tablist"><button type="button" role="tab" data-v="types" aria-selected="${view==='types'}">Faiblesses et talents</button><button type="button" role="tab" data-v="stats" aria-selected="${view==='stats'}">Statistiques</button>${dexm?`<button type="button" role="tab" data-v="desc" aria-selected="${view==='desc'}">Descriptions</button>`:''}</div>`;
+  if(view==='stats'){cout.innerHTML=`${bk}${phead()}${vt}${stats()}`;return}
   if(dexm&&view==='desc'){const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
     const l=DESC&&DESC[C[cur][2]];
     cout.innerHTML=`${bk}${phead()}${vt}<div class="panel" id="dlist">${DESC?(l&&l.length?`<ul class="ds">${l.map(([v,x])=>`<li><b>${esc(v)}</b><p>${esc(x)}</p></li>`).join('')}</ul>`:'<p class="abn">Aucune description disponible.</p>'):'<p class="abn">Chargement des descriptions…</p>'}</div>`;
@@ -422,7 +425,7 @@ function renderC(){
     box=`<div id="abd"><h4>${n}${h?' (talent caché)':''}</h4><p>${AD[id]||''}</p>${e?`<p class="fx">${e.d}${tx(e)?'':' Ce talent ne change pas le tableau des types.'}</p>`:''}${tx(e)?`<button type="button" id="app" data-a="${id}" aria-pressed="${fx===id}">${fx===id?'Retirer du tableau':'Appliquer au tableau'}</button>`:''}</div>`}
   else box=`<p class="abn">Touchez un talent pour voir ce qu'il fait.${ab.some(a=>E[a[2]])?' En vert : les talents qui protègent contre certaines attaques.':''}</p>`;
   if(on&&!s1)box+=`<p class="abn"><b>${ab.find(a=>a[2]===fx)[0]}</b> est appliqué au tableau.</p>`;
-  cout.innerHTML=results(t,`${bk}${phead()}${vt}<div id="abil" class="panel"><h3>Talents${ab.length===1&&C[cur][0].startsWith('Méga-')?' (Méga-Évolution : talent unique)':''}</h3><div class="abs">${abs}</div>${box}</div>${stats()}`,on?E[fx]:null);
+  cout.innerHTML=results(t,`${bk}${phead()}${vt}<div id="abil" class="panel"><h3>Talents${ab.length===1&&C[cur][0].startsWith('Méga-')?' (Méga-Évolution : talent unique)':''}</h3><div class="abs">${abs}</div>${box}</div>`,on?E[fx]:null);
 }
 list.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;fx=null;sa=null;fromBat=false;renderC();if(innerWidth<900)cout.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
 q.addEventListener('input',filter);
