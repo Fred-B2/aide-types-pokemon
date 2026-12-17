@@ -159,6 +159,8 @@ button,input,a,select{touch-action:manipulation}
 #spd .abt{border-color:#2a9d63}
 #spd .scb{min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid #e8a400;background:var(--panel);color:var(--ink);font:700 13px Nunito,sans-serif;cursor:pointer}
 #spd .scb[aria-pressed=true]{background:#e8a400;color:#1c1d22}
+#spd .pzb{min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid #d4a017;background:var(--panel);color:var(--ink);font:700 13px Nunito,sans-serif;cursor:pointer}
+#spd .pzb[aria-pressed=true]{background:#f5c518;color:#1c1d22}
 #spd .twb{min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid #1aa1a8;background:var(--panel);color:var(--ink);font:700 13px Nunito,sans-serif;cursor:pointer}
 #spd .twb[aria-pressed=true]{background:#1aa1a8;color:#fff}
 #spd .nosc{font-size:13px;color:var(--mute);font-weight:700;text-align:right}
@@ -641,7 +643,7 @@ try{const v=JSON.parse(localStorage.getItem('pk-spd')||'null');if(v&&Array.isArr
 const saveS=()=>{try{localStorage.setItem('pk-spd',JSON.stringify(SPD))}catch(e){}};
 const baseSpe=i=>+(STC.pokedex=STC.pokedex||STS.pokedex.split(','))[i].split('.')[5];
 function spdCalc(t){const P=SPD.p[t],i=TEAMS[t][P.s],b=baseSpe(i);let v=Math.floor((b+20+P.sp)*[1,1.1,.9][P.n===1?1:P.n===-1?2:0]);
-  const st=P.st;v=Math.floor(v*(st>=0?(2+st)/2:2/(2-st)));const ab=DX[i][4],ea=ab.find(x=>x[2]===P.a)||(SPD.w&&ab.find(x=>WAB[x[2]]===SPD.w))||ab[0],wa=SPD.w&&WAB[ea[2]]===SPD.w?ea:null;if(P.sc&&!DX[i][0].startsWith('Méga-'))v=Math.floor(v*1.5);if(wa)v*=2;if(P.tw)v*=2;return {i,b,v,wa,ea}}
+  const st=P.st;v=Math.floor(v*(st>=0?(2+st)/2:2/(2-st)));const ab=DX[i][4],ea=ab.find(x=>x[2]===P.a)||(SPD.w&&ab.find(x=>WAB[x[2]]===SPD.w))||ab[0],wa=SPD.w&&WAB[ea[2]]===SPD.w?ea:null;if(P.sc&&!DX[i][0].startsWith('Méga-'))v=Math.floor(v*1.5);if(wa)v*=2;if(P.tw)v*=2;if(P.pz)v=Math.floor(v*(ea[2]==='quick-feet'?1.5:.5));return {i,b,v,wa,ea}}
 function renderSpd(){const el=$('spd');if(!el)return;
   if(!TEAMS[0].length||!TEAMS[1].length){el.innerHTML='<h3>Comparateur de vitesse</h3><p class="abn">Ajoutez au moins un Pokémon dans chaque équipe pour comparer leurs vitesses.</p>';return}
   for(const t of [0,1])if(SPD.p[t].s>=TEAMS[t].length)SPD.p[t].s=0;
@@ -654,6 +656,7 @@ function renderSpd(){const el=$('spd');if(!el)return;
     <div class="row"><span>Bonus / malus</span><span class="stp"><button type="button" data-t="${t}" data-act="st" data-v="-1" aria-label="Malus de Vitesse">−</button><output>${P.st>0?'+':''}${P.st}</output><button type="button" data-t="${t}" data-act="st" data-v="1" aria-label="Bonus de Vitesse">+</button></span></div>
     ${`<div class="row"><span>Objet</span>${DX[r.i][0].startsWith('Méga-')?'<span class="nosc">Méga-Gemme (pas de Mouchoir Choix)</span>':`<button type="button" class="scb" data-t="${t}" data-act="sc" aria-pressed="${!!P.sc}">Mouchoir Choix ×1,5</button>`}</div>
     <div class="row"><span>Vent Arrière</span><button type="button" class="twb" data-t="${t}" data-act="tw" aria-pressed="${!!P.tw}">${P.tw?'✓ Actif ×2':'Activer ×2'}</button></div>
+    <div class="row"><span>Paralysie</span><button type="button" class="pzb" data-t="${t}" data-act="pz" aria-pressed="${!!P.pz}">${P.pz?(r.ea[2]==='quick-feet'?'✓ Paralysé, Pied Véloce ×1,5':'✓ Paralysé ×0,5'):'Paralysé ×0,5'}</button></div>
     <div class="row tal"><span>Talent</span><span class="seg">${DX[r.i][4].map(([n,h,id])=>`<button type="button" class="${WAB[id]?'abt':''}" data-t="${t}" data-act="a" data-v="${id}" aria-pressed="${r.ea[2]===id}">${n}${WAB[id]?` <small>×2 ${WX.find(w=>w[0]===WAB[id])[1].toLowerCase()}</small>`:''}</button>`).join('')}</span></div>`}
     <div class="big"><small>Vitesse au niveau 50</small><b>${r.v}</b></div>${r.wa?`<p class="wab">${r.wa[0]} double la Vitesse.</p>`:''}</div>`};
   const tr=!!SPD.tr,d=(R[0].v-R[1].v)*(tr?-1:1),why=tr?' Distorsion : le plus lent agit en premier.':'',vd=d>0?`<p class="vd w0">${DX[R[0].i][0]} attaque en premier (${R[0].v} contre ${R[1].v}).${why}</p>`:d<0?`<p class="vd w1">${DX[R[1].i][0]} attaque en premier (${R[1].v} contre ${R[0].v}).${why}</p>`:`<p class="vd">Égalité à ${R[0].v} : l’ordre est tiré au hasard.</p>`;
@@ -663,8 +666,8 @@ function renderSpd(){const el=$('spd');if(!el)return;
   <div class="sides">${side(0)}${side(1)}</div>${vd}`}
 $('gospd').addEventListener('click',()=>{const el=$('spd');el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});el.setAttribute('tabindex','-1');el.focus({preventScroll:true})});
 $('spd').addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;const a=b.dataset.act,t=+b.dataset.t,v=b.dataset.v,P=SPD.p[t];
-  if(a==='w')SPD.w=v;else if(a==='tr')SPD.tr=!SPD.tr;else if(a==='pk'){P.s=+v;delete P.a}else if(a==='a')P.a=v;else if(a==='sc')P.sc=P.sc?0:1;else if(a==='tw')P.tw=P.tw?0:1;else if(a==='mg'){TEAMS[t][P.s]=+v;TA[t][P.s]=null;delete P.a;bsa=null;saveT();saveS();renderBat();const f=$('spd').querySelector(`button[data-act="mg"][data-t="${t}"]`);if(f)f.focus();return}else if(a==='spm')P.sp=P.sp<32?32:0;else if(a==='sp')P.sp=Math.max(0,Math.min(32,P.sp+ +v));else if(a==='n')P.n=+v;else if(a==='st')P.st=Math.max(-6,Math.min(6,P.st+ +v));
-  saveS();renderSpd();const sel=a==='tr'?'button[data-act="tr"]':a==='w'?`button[data-act="w"][data-v="${v}"]`:`button[data-act="${a}"][data-t="${t}"]${a==='spm'||a==='sc'||a==='tw'?'':`[data-v="${v}"]`}`;const f=$('spd').querySelector(sel);if(f)f.focus()});
+  if(a==='w')SPD.w=v;else if(a==='tr')SPD.tr=!SPD.tr;else if(a==='pk'){P.s=+v;delete P.a}else if(a==='a')P.a=v;else if(a==='sc')P.sc=P.sc?0:1;else if(a==='tw')P.tw=P.tw?0:1;else if(a==='pz')P.pz=P.pz?0:1;else if(a==='mg'){TEAMS[t][P.s]=+v;TA[t][P.s]=null;delete P.a;bsa=null;saveT();saveS();renderBat();const f=$('spd').querySelector(`button[data-act="mg"][data-t="${t}"]`);if(f)f.focus();return}else if(a==='spm')P.sp=P.sp<32?32:0;else if(a==='sp')P.sp=Math.max(0,Math.min(32,P.sp+ +v));else if(a==='n')P.n=+v;else if(a==='st')P.st=Math.max(-6,Math.min(6,P.st+ +v));
+  saveS();renderSpd();const sel=a==='tr'?'button[data-act="tr"]':a==='w'?`button[data-act="w"][data-v="${v}"]`:`button[data-act="${a}"][data-t="${t}"]${a==='spm'||a==='sc'||a==='tw'||a==='pz'?'':`[data-v="${v}"]`}`;const f=$('spd').querySelector(sel);if(f)f.focus()});
 $('spd').addEventListener('change',e=>{const n=e.target.closest('input[data-t]');if(!n)return;const t=+n.dataset.t;SPD.p[t].sp=Math.max(0,Math.min(32,Math.round(+n.value)||0));saveS();renderSpd();const f=$('spd').querySelector(`input[data-t="${t}"]`);if(f)f.focus()});
 function renderBat(){renderSpd();
   for(const el of document.querySelectorAll('.team')){const t=+el.dataset.t,T=TEAMS[t];
