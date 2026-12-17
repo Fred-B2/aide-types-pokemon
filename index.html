@@ -642,7 +642,7 @@ let SPD={w:'',p:[{s:0,sp:0,n:0,st:0,ab:1},{s:0,sp:0,n:0,st:0,ab:1}]};
 try{const v=JSON.parse(localStorage.getItem('pk-spd')||'null');if(v&&Array.isArray(v.p)&&v.p.length===2)SPD=v}catch(e){}
 const saveS=()=>{try{localStorage.setItem('pk-spd',JSON.stringify(SPD))}catch(e){}};
 const baseSpe=i=>+(STC.pokedex=STC.pokedex||STS.pokedex.split(','))[i].split('.')[5];
-function spdCalc(t){const P=SPD.p[t],i=TEAMS[t][P.s],b=baseSpe(i);let v=Math.floor((b+20+P.sp)*[1,1.1,.9][P.n===1?1:P.n===-1?2:0]);
+function spdCalc(t){const P=SPD.p[t],i=TEAMS[t][P.s],b=baseSpe(i);let v=Math.floor((b+20+P.sp)*[100,110,90][P.n===1?1:P.n===-1?2:0]/100);
   const st=P.st;v=Math.floor(v*(st>=0?(2+st)/2:2/(2-st)));const ab=DX[i][4],ea=ab.find(x=>x[2]===P.a)||(SPD.w&&ab.find(x=>WAB[x[2]]===SPD.w))||ab[0],wa=SPD.w&&WAB[ea[2]]===SPD.w?ea:null;const ms=[];if(P.sc&&!DX[i][0].startsWith('Méga-'))ms.push(1.5);if(wa)ms.push(2);if(P.tw)ms.push(2);if(P.pz)ms.push(ea[2]==='quick-feet'?1.5:.5);let mo=4096;for(const m of ms)mo=(mo*Math.round(m*4096)+2048)>>12;v=Math.trunc((Math.trunc(v*mo)+2047)/4096);return {i,b,v,wa,ea}}
 function renderSpd(){const el=$('spd');if(!el)return;
   if(!TEAMS[0].length||!TEAMS[1].length){el.innerHTML='<h3>Comparateur de vitesse</h3><p class="abn">Ajoutez au moins un Pokémon dans chaque équipe pour comparer leurs vitesses.</p>';return}
