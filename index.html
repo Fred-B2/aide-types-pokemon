@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-m="types">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,6 +21,8 @@ button{font:inherit}
 .w{max-width:1120px;margin:0 auto;padding:0 16px}
 header{position:relative;color:#fff;background:linear-gradient(120deg,var(--c1) 0 52%,var(--c2) 52% 100%);transition:background .4s;overflow:hidden}
 header::before,header::after{content:"";position:absolute;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='white' fill-rule='evenodd' d='M50 2a48 48 0 1 0 0 96a48 48 0 1 0 0-96zM50 12a38 38 0 0 1 37.7 33H65.3a16 16 0 0 0-30.6 0H12.3A38 38 0 0 1 50 12zM12.3 55h22.4a16 16 0 0 0 30.6 0h22.4A38 38 0 0 1 12.3 55zM50 40a10 10 0 1 1 0 20a10 10 0 1 1 0-20z'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+/* Haut de l’appli : couleur fixe partout sauf dans « Types », où il suit les types choisis */
+:root:not([data-m=types]) header{background:linear-gradient(120deg,#d7263d 0 52%,#b81d32 52% 100%)}
 header::before{width:220px;height:220px;right:-20px;top:-50px;opacity:.22;transform:rotate(-18deg)}
 header::after{width:300px;height:300px;left:-90px;bottom:-140px;opacity:.15;transform:rotate(22deg)}
 @media(max-width:600px){header::before{width:150px;height:150px;right:-40px;top:-30px}}
@@ -88,6 +90,11 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 #tabs button[aria-selected=true] .ti{background:light-dark(#fde3e6,#4a1d24);color:light-dark(#d7263d,#ff6b7d)}
 #tabs button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
 header .w{padding-bottom:24px}
+/* Sur téléphone, le haut est retiré hors de l’onglet « Types » (la barre d’onglets du bas reste) */
+:root:not([data-m=types]) header{background:none}
+:root:not([data-m=types]) header::before,:root:not([data-m=types]) header::after,:root:not([data-m=types]) header h1,:root:not([data-m=types]) #hero{display:none}
+:root:not([data-m=types]) header .w{padding:0}
+:root:not([data-m=types]) main{padding-top:calc(16px + env(safe-area-inset-top))}
 }
 [hidden]{display:none!important}
 #q{width:100%;font:inherit;font-size:16px;min-height:48px;padding:0 14px 0 42px;border-radius:14px;border:2px solid var(--line);background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") 14px center/18px no-repeat;color:var(--ink)}
@@ -658,7 +665,7 @@ cout.addEventListener('click',e=>{const vg=e.target.closest('#vgot');if(vg){cons
   const v=e.target.closest('#vt button');if(v){view=v.dataset.v;renderC();const f=document.querySelector(`#vt button[data-v="${view}"]`);if(f)f.focus();return}
   const a=e.target.closest('#app');if(a){fx=fx===a.dataset.a?null:a.dataset.a;renderC();return}
   const b=e.target.closest('.ab');if(!b)return;sa=sa===b.dataset.a?null:b.dataset.a;renderC();const f=document.querySelector(`.ab[data-a="${b.dataset.a}"]`);if(f)f.focus()});
-function setMode(m){if(m!=='pokedex')fromBat=false;if(!DS[m]&&m!=='combats'&&m!=='pokeballs')m='types';mode=m;const c=!!DS[m];
+function setMode(m){if(m!=='pokedex')fromBat=false;if(!DS[m]&&m!=='combats'&&m!=='pokeballs')m='types';mode=m;root.dataset.m=m;const c=!!DS[m];
   for(const [id,v] of [['tab-types','types'],['tab-champ','champions'],['tab-bat','combats'],['tab-dex','pokedex'],['tab-ball','pokeballs']])$(id).setAttribute('aria-selected',m===v);
   $('pick').hidden=m!=='types';out.hidden=m!=='types';$('cpick').hidden=!c;$('dsw').hidden=m!=='pokedex';if(m!=='pokedex'&&dsub!=='pk'){if(isG(dsub))lm='';dsub='pk';$('pkp').hidden=false;$('mvp').hidden=true;for(const b of $('dsw').children)b.setAttribute('aria-selected',b.dataset.d==='pk')}cout.hidden=!c;$('bat').hidden=m!=='combats';$('balls').hidden=m!=='pokeballs';
   if(m==='combats'){renderBat();setHead([])}else if(m==='pokeballs'){renderBalls();setHead([])}else if(c){if(lm!==m){C=DS[m][0];cur=CUR[m];fx=null;sa=null;lm=m;buildList()}renderC()}else render();
