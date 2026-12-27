@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-m="types">
+<html lang="fr" data-m="accueil">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -90,11 +90,20 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 #tabs button[aria-selected=true] .ti{background:light-dark(#fde3e6,#4a1d24);color:light-dark(#d7263d,#ff6b7d)}
 #tabs button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
 header .w{padding-bottom:24px}
-/* Sur téléphone, le haut est retiré hors de l’onglet « Types » (la barre d’onglets du bas reste) */
-:root:not([data-m=types]) header{background:none}
-:root:not([data-m=types]) header::before,:root:not([data-m=types]) header::after,:root:not([data-m=types]) header h1,:root:not([data-m=types]) #hero{display:none}
-:root:not([data-m=types]) header .w{padding:0}
-:root:not([data-m=types]) main{padding-top:calc(16px + env(safe-area-inset-top))}
+#tabs button{padding:0!important}
+@media(max-width:430px){#tabs button{font-size:10.5px!important}}
+@media(max-width:374px){#tabs button{font-size:9px!important}#tabs .ti{padding:3px 8px}}
+/* Surbrillance du bouton sous le doigt, y compris en glissant d’un bouton à l’autre */
+#tabs{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#tabs button{-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s}
+#tabs button .ti{transition:background .2s,transform .15s}
+#tabs button.hot,#tabs button.hot[aria-selected=true]{background:light-dark(#d7263d,#e2495d);color:#fff}
+#tabs button.hot .ti,#tabs button.hot[aria-selected=true] .ti{background:transparent;color:#fff;transform:translateY(-2px) scale(1.15)}
+/* Sur téléphone, le haut est retiré hors de l’accueil et de l’onglet « Types » (la barre d’onglets du bas reste) */
+:root:not([data-m=types],[data-m=accueil]) header{background:none}
+:root:not([data-m=types],[data-m=accueil]) header::before,:root:not([data-m=types],[data-m=accueil]) header::after,:root:not([data-m=types],[data-m=accueil]) header h1,:root:not([data-m=types],[data-m=accueil]) #hero{display:none}
+:root:not([data-m=types],[data-m=accueil]) header .w{padding:0}
+:root:not([data-m=types],[data-m=accueil]) main{padding-top:calc(16px + env(safe-area-inset-top))}
 }
 [hidden]{display:none!important}
 #q{width:100%;font:inherit;font-size:16px;min-height:48px;padding:0 14px 0 42px;border-radius:14px;border:2px solid var(--line);background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") 14px center/18px no-repeat;color:var(--ink)}
@@ -373,16 +382,37 @@ button,input,a,select{touch-action:manipulation}
 .mg:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .slots .mgr{padding:0 8px 8px 56px}
 footer{color:var(--mute);font-size:13px;padding-bottom:28px}
+#home{grid-column:1/-1;padding:22px 0 40px}
+@media(max-width:700px){#home{padding:20px 0 28px}}
+#home h2{margin:0 0 12px}
+#home h2:not(:first-child){margin-top:26px}
+.hg{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.hc{--c:#999;display:flex;align-items:center;gap:14px;min-height:84px;padding:14px 16px;border:2px solid transparent;border-radius:20px;background:var(--panel);color:var(--ink);box-shadow:0 1px 0 var(--line),0 10px 30px rgba(20,20,30,.06);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s}
+.hc i{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--c);color:#fff}
+.hc svg{width:28px;height:28px}
+.hc b{display:block;font:600 19px/1.2 Fredoka,sans-serif}
+.hc small{display:block;margin-top:3px;font-size:14px;line-height:1.35;color:var(--mute)}
+.hg.sm{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.sm .hc{min-height:64px;padding:10px 12px;gap:10px;border-radius:16px}
+.sm .hc i{width:36px;height:36px;border-radius:11px}
+.sm .hc svg{width:20px;height:20px}
+.sm .hc b{font-size:16px}
+@media(min-width:900px){.hg.sm{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.hc:active{border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,var(--panel))}
+@media(hover:hover){.hc:hover{border-color:var(--c)}}
+.hc:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+:root[data-m=accueil] #hero{display:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header><div class="w">
-<div><h1>Compadex</h1><div id="tabs" role="tablist"><button type="button" role="tab" id="tab-types" aria-selected="true"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="3.5"/><circle cx="17" cy="7" r="3.5"/><circle cx="7" cy="17" r="3.5"/><circle cx="17" cy="17" r="3.5"/></svg><span>Types</span></button><button type="button" role="tab" id="tab-champ" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 20h8"/></svg><span>Champions</span></button><button type="button" role="tab" id="tab-bat" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l9 9M4 4v4M4 4h4M20 4l-9 9M20 4v4M20 4h-4M7 17l-3 3M17 17l3 3M6 15l3 3M18 15l-3 3"/></svg><span>Combats</span></button><button type="button" role="tab" id="tab-dex" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7h6"/></svg><span>Pokédex</span></button><button type="button" role="tab" id="tab-ball" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h6M15 12h6"/><circle cx="12" cy="12" r="3"/></svg><span>Pokéballs</span></button></div></div>
+<div><h1>Compadex</h1><div id="tabs" role="tablist"><button type="button" role="tab" id="tab-home" aria-selected="true"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5.5h4V20"/></svg><span>Accueil</span></button><button type="button" role="tab" id="tab-types" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="3.5"/><circle cx="17" cy="7" r="3.5"/><circle cx="7" cy="17" r="3.5"/><circle cx="17" cy="17" r="3.5"/></svg><span>Types</span></button><button type="button" role="tab" id="tab-champ" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 20h8"/></svg><span>Champions</span></button><button type="button" role="tab" id="tab-bat" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l9 9M4 4v4M4 4h4M20 4l-9 9M20 4v4M20 4h-4M7 17l-3 3M17 17l3 3M6 15l3 3M18 15l-3 3"/></svg><span>Combats</span></button><button type="button" role="tab" id="tab-dex" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7h6"/></svg><span>Pokédex</span></button><button type="button" role="tab" id="tab-ball" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h6M15 12h6"/><circle cx="12" cy="12" r="3"/></svg><span>Pokéballs</span></button></div></div>
 <div id="hero"></div>
 </div></header>
 <main class="w">
-<section id="pick" class="panel">
+<section id="home"></section>
+<section id="pick" class="panel" hidden>
 <div class="head"><h2>Types<small>1 ou 2</small></h2><button id="clear" type="button" disabled>Effacer</button></div>
 <div id="types" role="group" aria-label="Types"></div>
 </section>
@@ -665,11 +695,12 @@ cout.addEventListener('click',e=>{const vg=e.target.closest('#vgot');if(vg){cons
   const v=e.target.closest('#vt button');if(v){view=v.dataset.v;renderC();const f=document.querySelector(`#vt button[data-v="${view}"]`);if(f)f.focus();return}
   const a=e.target.closest('#app');if(a){fx=fx===a.dataset.a?null:a.dataset.a;renderC();return}
   const b=e.target.closest('.ab');if(!b)return;sa=sa===b.dataset.a?null:b.dataset.a;renderC();const f=document.querySelector(`.ab[data-a="${b.dataset.a}"]`);if(f)f.focus()});
-function setMode(m){if(m!=='pokedex')fromBat=false;if(!DS[m]&&m!=='combats'&&m!=='pokeballs')m='types';mode=m;root.dataset.m=m;const c=!!DS[m];
-  for(const [id,v] of [['tab-types','types'],['tab-champ','champions'],['tab-bat','combats'],['tab-dex','pokedex'],['tab-ball','pokeballs']])$(id).setAttribute('aria-selected',m===v);
-  $('pick').hidden=m!=='types';out.hidden=m!=='types';$('cpick').hidden=!c;$('dsw').hidden=m!=='pokedex';if(m!=='pokedex'&&dsub!=='pk'){if(isG(dsub))lm='';dsub='pk';$('pkp').hidden=false;$('mvp').hidden=true;for(const b of $('dsw').children)b.setAttribute('aria-selected',b.dataset.d==='pk')}cout.hidden=!c;$('bat').hidden=m!=='combats';$('balls').hidden=m!=='pokeballs';
-  if(m==='combats'){renderBat();setHead([])}else if(m==='pokeballs'){renderBalls();setHead([])}else if(c){if(lm!==m){C=DS[m][0];cur=CUR[m];fx=null;sa=null;lm=m;buildList()}renderC()}else render();
-  const h=m!=='types'?'#'+m:'';if(location.hash!==h)history.replaceState(null,'',h||location.pathname)}
+function setMode(m){if(m!=='pokedex')fromBat=false;if(!DS[m]&&m!=='types'&&m!=='combats'&&m!=='pokeballs')m='accueil';mode=m;root.dataset.m=m;const c=!!DS[m];
+  for(const [id,v] of [['tab-home','accueil'],['tab-types','types'],['tab-champ','champions'],['tab-bat','combats'],['tab-dex','pokedex'],['tab-ball','pokeballs']])$(id).setAttribute('aria-selected',m===v);
+  $('home').hidden=m!=='accueil';$('pick').hidden=m!=='types';out.hidden=m!=='types';$('cpick').hidden=!c;$('dsw').hidden=m!=='pokedex';if(m!=='pokedex'&&dsub!=='pk'){if(isG(dsub))lm='';dsub='pk';$('pkp').hidden=false;$('mvp').hidden=true;for(const b of $('dsw').children)b.setAttribute('aria-selected',b.dataset.d==='pk')}cout.hidden=!c;$('bat').hidden=m!=='combats';$('balls').hidden=m!=='pokeballs';
+  if(m==='accueil')setHead([]);else if(m==='combats'){renderBat();setHead([])}else if(m==='pokeballs'){renderBalls();setHead([])}else if(c){if(lm!==m){C=DS[m][0];cur=CUR[m];fx=null;sa=null;lm=m;buildList()}renderC()}else render();
+  const h=m!=='accueil'?'#'+m:'';if(location.hash!==h)history.replaceState(null,'',h||location.pathname)}
+$('tab-home').addEventListener('click',()=>{setMode('accueil');scrollTo(0,0)});
 $('tab-types').addEventListener('click',()=>setMode('types'));
 $('tab-champ').addEventListener('click',()=>setMode('champions'));
 $('tab-dex').addEventListener('click',()=>setMode('pokedex'));
@@ -764,6 +795,31 @@ function openFiche(i){setMode('pokedex');cur=i;fx=null;sa=null;view='types';from
   cout.scrollIntoView({block:'start'});const k=$('back');if(k)k.focus()}
 document.addEventListener('click',e=>{if(!e.target.closest('.srch'))for(const u of document.querySelectorAll('.sug'))u.hidden=true});
 addEventListener('hashchange',()=>setMode(location.hash.slice(1)));
+/* Page d’accueil : [mode, sous-onglet ou zone, nom, description, couleur, icône (sinon celle de l’onglet)] */
+const HOME=[["Choisis ton outil","",[
+  ['types','','Types','Faiblesses, résistances et immunités d’un ou deux types','#d7263d'],
+  ['champions','','Champions','Les Pokémon de Pokémon Champions, leurs talents et leurs stats','#b7791f'],
+  ['combats','','Combats','Ton équipe de six face à l’équipe adverse','#2f6fd6'],
+  ['pokedex','','Pokédex','Tous les Pokémon, avec talents, stats et évolutions','#2a8a57'],
+  ['pokeballs','','Pokéballs','L’effet et le taux de capture de chaque Ball','#7c4ddb']]],
+ ["Accès direct","sm",[
+  ['combats','spd','Vitesse','','#14858b','<path d="M13 2 5 13.5h6L10 22l9-12h-6z"/>'],
+  ['pokedex','mv','Attaques','','#c2571a','<path d="m12 3 2.6 5.7 6.2.7-4.6 4.2 1.3 6.1L12 16.6l-5.5 3.1 1.3-6.1L3.2 9.4l6.2-.7z"/>'],
+  ['pokedex','vr','VF/RF','','#3f8f3a','<path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'],
+  ['pokedex','za','Z-A','','#5a5fd0','<path d="M4 21V9l4-4 4 4v12M12 21v-8h8v8M3 21h18M8 12v.01M8 16v.01M16 17v.01"/>']]]];
+const TABOF={types:'tab-types',champions:'tab-champ',combats:'tab-bat',pokedex:'tab-dex',pokeballs:'tab-ball'};
+$('home').innerHTML=HOME.map(([h,k,l])=>`<h2>${h}</h2><div class="hg ${k}">${l.map(([m,d,n,t,c,ic])=>`<button type="button" class="hc" data-m="${m}" data-d="${d}" style="--c:${c}"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic||$(TABOF[m]).querySelector('svg').innerHTML}</svg></i><span><b>${n}</b>${t?`<small>${t}</small>`:''}</span></button>`).join('')}</div>`).join('');
+$('home').addEventListener('click',e=>{const b=e.target.closest('.hc');if(!b)return;const {m,d}=b.dataset;setMode(m);scrollTo(0,0);
+  if(d==='spd')$('gospd').click();else if(d)setDsub(d)});
+/* Barre du bas sur téléphone : le bouton sous le doigt s’allume, et s’ouvre quand on relève le doigt */
+{const bar=$('tabs'),low=matchMedia('(max-width:700px)');let hot=null;
+const light=b=>{if(b===hot)return;if(hot)hot.classList.remove('hot');hot=b;if(b)b.classList.add('hot')};
+const at=t=>{const x=document.elementFromPoint(t.clientX,t.clientY),b=x&&x.closest('button');return b&&bar.contains(b)?b:null};
+const track=e=>{if(low.matches)light(e.touches.length===1?at(e.touches[0]):null)};
+bar.addEventListener('touchstart',track,{passive:true});
+bar.addEventListener('touchmove',track,{passive:true});
+bar.addEventListener('touchcancel',()=>light(null));
+bar.addEventListener('touchend',e=>{if(!low.matches)return;e.preventDefault();const b=hot;light(null);if(b)b.click()})}
 box.addEventListener('click',e=>{const b=e.target.closest('.t');if(!b||b.disabled)return;const n=b.dataset.n;sel=sel.includes(n)?sel.filter(x=>x!==n):[...sel,n];render()});
 clr.addEventListener('click',()=>{sel=[];render()});
 setMode(location.hash.slice(1));
